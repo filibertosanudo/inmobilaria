@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FraseBusqueda } from "@/components/FraseBusqueda";
+import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { TarjetaPropiedad } from "@/components/TarjetaPropiedad";
 import {
   FILTROS_INICIALES,
@@ -25,7 +26,9 @@ export function BuscadorConUrl() {
       filtros={filtros}
       onChange={(f) => {
         const url = urlBusqueda(f);
-        router.replace(url.replace("/propiedades", pathname), { scroll: false });
+        router.replace(url.replace("/propiedades", pathname), {
+          scroll: false,
+        });
       }}
     />
   );
@@ -73,13 +76,7 @@ function Minimo({
   );
 }
 
-export function Buscador({
-  filtros,
-  onChange,
-}: {
-  filtros: Filtros;
-  onChange: (f: Filtros) => void;
-}) {
+export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f: Filtros) => void }) {
   const resultados = filtrar(filtros);
   const cambiar = (parcial: Partial<Filtros>) => onChange({ ...filtros, ...parcial });
   const conCuartos = filtros.tipo !== "terreno";
@@ -103,7 +100,11 @@ export function Buscador({
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-cantera py-5 text-[15px]">
         {conCuartos && (
           <>
-            <Minimo etiqueta="Recámaras" valor={filtros.recamaras} onChange={(n) => cambiar({ recamaras: n })} />
+            <Minimo
+              etiqueta="Recámaras"
+              valor={filtros.recamaras}
+              onChange={(n) => cambiar({ recamaras: n })}
+            />
             <Minimo etiqueta="Baños" valor={filtros.banos} onChange={(n) => cambiar({ banos: n })} />
           </>
         )}
@@ -131,23 +132,61 @@ export function Buscador({
             ? "Ninguna propiedad cumple con todo eso."
             : `${contar(resultados.length, filtros.tipo)} en ${filtros.operacion}`}
         </p>
-        <label className="flex items-center gap-2 text-[15px]">
-          <span className="text-tinta-suave">Ordenar por</span>
-          <select
-            value={filtros.orden}
-            onChange={(e) => cambiar({ orden: e.target.value as Filtros["orden"] })}
-            className="rounded-md border border-cantera bg-transparent px-2 py-1"
-          >
-            {ORDENES.map((o) => (
-              <option key={o.valor} value={o.valor}>
-                {o.etiqueta}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+          <fieldset className="flex items-center">
+            <legend className="sr-only">Ver como</legend>
+            <div className="flex overflow-hidden rounded-full border border-cantera">
+              {(["lista", "mapa"] as const).map((v) => (
+                <label key={v} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="vista"
+                    className="peer sr-only"
+                    checked={filtros.vista === v}
+                    onChange={() => cambiar({ vista: v })}
+                  />
+                  <span className="block px-4 py-1.5 peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+                    {v === "lista" ? "Lista" : "Mapa"}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label className="flex items-center gap-2">
+            <span className="text-tinta-suave">Ordenar por</span>
+            <select
+              value={filtros.orden}
+              onChange={(e) => cambiar({ orden: e.target.value as Filtros["orden"] })}
+              className="rounded-md border border-cantera bg-transparent px-2 py-1"
+            >
+              {ORDENES.map((o) => (
+                <option key={o.valor} value={o.valor}>
+                  {o.etiqueta}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
-      {resultados.length > 0 ? (
+      {resultados.length > 0 && filtros.vista === "mapa" ? (
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="lg:sticky lg:top-6 lg:self-start">
+            <MapaPropiedades propiedades={resultados} className="h-[65vh] lg:h-[calc(100vh-3rem)]" />
+            <p className="mt-2 text-[14px] text-tinta-suave">
+              Ubicaciones aproximadas; la dirección exacta se da al agendar la visita.
+            </p>
+          </div>
+          {/* En el celular, la tarjeta del marcador hace las veces de la lista. */}
+          <ul className="hidden gap-y-12 lg:grid">
+            {resultados.map((p) => (
+              <li key={p.slug}>
+                <TarjetaPropiedad p={p} sizes="360px" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : resultados.length > 0 ? (
         <ul className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {resultados.map((p) => (
             <li key={p.slug}>
@@ -164,7 +203,14 @@ export function Buscador({
           </p>
           <button
             type="button"
-            onClick={() => onChange({ ...FILTROS_INICIALES, tipo: filtros.tipo, operacion: filtros.operacion })}
+            onClick={() =>
+              onChange({
+                ...FILTROS_INICIALES,
+                tipo: filtros.tipo,
+                operacion: filtros.operacion,
+                vista: filtros.vista,
+              })
+            }
             className="mt-5 rounded-full bg-tinta px-6 py-3 font-medium text-cal hover:bg-palo-oscuro"
           >
             Quitar filtros

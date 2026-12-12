@@ -160,22 +160,64 @@ export function Asoleamiento({
         />
 
         {/* El lote, la calle y la casa */}
-        <rect x={lx} y={ly} width={lw} height={lh} fill="none" className="stroke-palo" strokeWidth={1.25} strokeDasharray="5 4" />
-        <line x1={lx - 14} y1={ly + lh + 12} x2={lx + lw + 14} y2={ly + lh + 12} className="stroke-cantera" strokeWidth={6} />
+        <rect
+          x={lx}
+          y={ly}
+          width={lw}
+          height={lh}
+          fill="none"
+          className="stroke-palo"
+          strokeWidth={1.25}
+          strokeDasharray="5 4"
+        />
+        <line
+          x1={lx - 14}
+          y1={ly + lh + 12}
+          x2={lx + lw + 14}
+          y2={ly + lh + 12}
+          className="stroke-cantera"
+          strokeWidth={6}
+        />
         <text x={C} y={ly + lh + 30} textAnchor="middle" className="fill-tinta-suave text-[12px]">
           Calle
         </text>
-        <rect x={casa.x} y={casa.y} width={casa.w} height={casa.h} className="fill-cal stroke-tinta-suave" strokeWidth={1} />
+        <rect
+          x={casa.x}
+          y={casa.y}
+          width={casa.w}
+          height={casa.h}
+          className="fill-cal stroke-tinta-suave"
+          strokeWidth={1}
+        />
         {ORDEN_LADOS.map((lado) => {
           if (!leDaElSol(sol, lados[lado])) return null;
           const [x1, y1, x2, y2] = paredes[lado];
-          return <line key={lado} x1={x1} y1={y1} x2={x2} y2={y2} className="stroke-sol" strokeWidth={5} strokeLinecap="round" />;
+          return (
+            <line
+              key={lado}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              className="stroke-sol"
+              strokeWidth={5}
+              strokeLinecap="round"
+            />
+          );
         })}
 
         {/* El sol y la dirección de su luz */}
         {deDia && (
           <>
-            <line x1={posSol.x} y1={posSol.y} x2={C} y2={C} className="stroke-sol" strokeWidth={1} opacity={0.5} />
+            <line
+              x1={posSol.x}
+              y1={posSol.y}
+              x2={C}
+              y2={C}
+              className="stroke-sol"
+              strokeWidth={1}
+              opacity={0.5}
+            />
             <circle cx={posSol.x} cy={posSol.y} r={11} className="fill-sol" />
           </>
         )}
@@ -242,7 +284,9 @@ export function Asoleamiento({
                     {NOMBRE_LADO[lado]}, al {puntoCardinal(lados[lado])}
                     {pegaAhora && <span className="sr-only"> (le da el sol a esta hora)</span>}
                   </dt>
-                  <dd className="text-[15px] text-tinta-suave">{textoTramos(tramosDeSol(dia, lados[lado]))}</dd>
+                  <dd className="text-[15px] text-tinta-suave">
+                    {textoTramos(tramosDeSol(dia, lados[lado]))}
+                  </dd>
                 </div>
               </div>
             );

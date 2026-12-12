@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BotonGuardar } from "@/components/BotonGuardar";
 import { PlanoLote } from "@/components/PlanoLote";
 import { banos, precio, titulo } from "@/lib/formato";
 import type { Propiedad } from "@/lib/propiedades";
@@ -24,12 +25,16 @@ export function TarjetaPropiedad({ p, sizes }: { p: Propiedad; sizes: string }) 
             />
           )
         )}
+        <BotonGuardar slug={p.slug} nombre={nombre} />
       </div>
       <div className="mt-3 flex items-start justify-between gap-4">
         <div>
           <p className="cifras text-lg font-semibold text-bugambilia">{precio(p.precio, p.operacion)}</p>
           <h3 className="mt-0.5 font-medium">
-            <Link href={`/propiedades/${p.slug}`} className="after:absolute after:inset-0 group-hover:underline underline-offset-4">
+            <Link
+              href={`/propiedades/${p.slug}`}
+              className="after:absolute after:inset-0 group-hover:underline underline-offset-4"
+            >
               {nombre}
             </Link>
           </h3>
@@ -40,13 +45,20 @@ export function TarjetaPropiedad({ p, sizes }: { p: Propiedad; sizes: string }) 
                 <span>{banos(p.banos)} baños</span>
               </>
             )}
-            {p.tipo === "terreno"
-              ? <span>{p.terreno} m² de terreno</span>
-              : <span>{p.construccion} m² construidos</span>}
+            {p.tipo === "terreno" ? (
+              <span>{p.terreno} m² de terreno</span>
+            ) : (
+              <span>{p.construccion} m² construidos</span>
+            )}
           </p>
         </div>
         {p.frente && p.fondo && p.fotos[0] && (
-          <PlanoLote frente={p.frente} fondo={p.fondo} orientacion={p.orientacion} className="mt-1 size-12 shrink-0" />
+          <PlanoLote
+            frente={p.frente}
+            fondo={p.fondo}
+            orientacion={p.orientacion}
+            className="mt-1 size-12 shrink-0"
+          />
         )}
       </div>
     </article>

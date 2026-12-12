@@ -3,7 +3,11 @@
 import { useId, useState } from "react";
 import { GASTOS_ESCRITURACION, PARTE_DEL_INGRESO, TASA_REFERENCIA, pagoMensual } from "@/lib/credito";
 
-const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+const pesos = new Intl.NumberFormat("es-MX", {
+  style: "currency",
+  currency: "MXN",
+  maximumFractionDigits: 0,
+});
 const PLAZOS = [10, 15, 20];
 
 function Fila({ etiqueta, valor, fuerte }: { etiqueta: string; valor: string; fuerte?: boolean }) {
@@ -112,7 +116,10 @@ export function CalculadoraCredito({ precio }: { precio: number }) {
           <Fila etiqueta="Gastos de escrituración, aprox." valor={pesos.format(gastos)} />
           <Fila etiqueta="Necesitas para empezar" valor={pesos.format(enganche + gastos)} fuerte />
           {pago !== null && (
-            <Fila etiqueta="Ingreso mensual que suelen pedir" valor={pesos.format(pago / PARTE_DEL_INGRESO)} />
+            <Fila
+              etiqueta="Ingreso mensual que suelen pedir"
+              valor={pesos.format(pago / PARTE_DEL_INGRESO)}
+            />
           )}
         </dl>
         <p className="mt-3 text-[14px] text-tinta-suave">

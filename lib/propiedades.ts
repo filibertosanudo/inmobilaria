@@ -28,19 +28,85 @@ export const EXTRAS: Record<Extra, string> = {
   estudio: "Estudio",
 };
 
-export type Colonia = { slug: string; nombre: string };
+export type Colonia = {
+  slug: string;
+  nombre: string;
+  /** Una línea para la página de la colonia. */
+  descripcion: string;
+  /** Centro aproximado de la colonia. */
+  lat: number;
+  lng: number;
+};
 
 export const COLONIAS: Colonia[] = [
-  { slug: "pitic", nombre: "Pitic" },
-  { slug: "los-lagos", nombre: "Los Lagos" },
-  { slug: "country-club", nombre: "Country Club" },
-  { slug: "valle-grande", nombre: "Valle Grande" },
-  { slug: "la-encantada", nombre: "La Encantada" },
-  { slug: "puerta-real", nombre: "Puerta Real" },
-  { slug: "centenario", nombre: "Centenario" },
-  { slug: "san-benito", nombre: "San Benito" },
-  { slug: "modelo", nombre: "Modelo" },
+  {
+    slug: "pitic",
+    nombre: "Pitic",
+    descripcion: "Calles arboladas y casas amplias en una de las colonias más tradicionales de la ciudad.",
+    lat: 29.0905,
+    lng: -110.9575,
+  },
+  {
+    slug: "los-lagos",
+    nombre: "Los Lagos",
+    descripcion: "Privadas con vigilancia, áreas verdes y casas de dos y tres plantas.",
+    lat: 29.0935,
+    lng: -111.0125,
+  },
+  {
+    slug: "country-club",
+    nombre: "Country Club",
+    descripcion: "Junto al campo de golf, con lotes grandes y casas de autor.",
+    lat: 29.0985,
+    lng: -110.9445,
+  },
+  {
+    slug: "valle-grande",
+    nombre: "Valle Grande",
+    descripcion: "Casas nuevas al norte de la ciudad, buscadas por familias que compran su primera casa.",
+    lat: 29.1355,
+    lng: -110.9805,
+  },
+  {
+    slug: "la-encantada",
+    nombre: "La Encantada",
+    descripcion: "Privadas tranquilas con casas recientes y lotes listos para construir.",
+    lat: 29.1235,
+    lng: -111.0245,
+  },
+  {
+    slug: "puerta-real",
+    nombre: "Puerta Real",
+    descripcion: "Privadas con acceso controlado y parques, con casas a precios accesibles.",
+    lat: 29.1275,
+    lng: -111.0405,
+  },
+  {
+    slug: "centenario",
+    nombre: "Centenario",
+    descripcion: "Colonia consolidada cerca del centro, con terrenos amplios y árboles grandes.",
+    lat: 29.0845,
+    lng: -110.9685,
+  },
+  {
+    slug: "san-benito",
+    nombre: "San Benito",
+    descripcion: "Céntrica, con escuelas, comercios y hospitales a pocos minutos.",
+    lat: 29.0965,
+    lng: -110.9695,
+  },
+  {
+    slug: "modelo",
+    nombre: "Modelo",
+    descripcion: "A unos pasos de la Universidad de Sonora; de las más buscadas para rentar.",
+    lat: 29.0835,
+    lng: -110.9525,
+  },
 ];
+
+export function coloniaPorSlug(slug: string): Colonia | undefined {
+  return COLONIAS.find((c) => c.slug === slug);
+}
 
 export function nombreColonia(slug: string): string {
   return COLONIAS.find((c) => c.slug === slug)?.nombre ?? slug;
@@ -410,4 +476,22 @@ export const PROPIEDADES: Propiedad[] = [
 
 export function propiedadPorSlug(slug: string): Propiedad | undefined {
   return PROPIEDADES.find((p) => p.slug === slug);
+}
+
+/**
+ * Ubicación aproximada de una propiedad: el centro de su colonia, movido unos
+ * cientos de metros según su folio. Como en cualquier portal, la dirección
+ * exacta se da al agendar la visita.
+ */
+export function ubicacion(p: Propiedad): { lat: number; lng: number } {
+  const c = coloniaPorSlug(p.colonia)!;
+  // FNV-1a con mezcla final: folios casi iguales ("LIN-0142", "LIN-0141") caen lejos uno del otro.
+  let h = 0x811c9dc5;
+  for (const ch of p.folio) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  h = (h ^ (h >>> 16)) >>> 0;
+  const dLat = ((h & 0xffff) / 0xffff - 0.5) * 0.008;
+  const dLng = ((h >>> 16) / 0xffff - 0.5) * 0.008;
+  return { lat: c.lat + dLat, lng: c.lng + dLng };
 }

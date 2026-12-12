@@ -17,11 +17,15 @@ export function PiePagina() {
           </p>
         </div>
         <div>
-          <h2 className="font-semibold">Colonias</h2>
+          <h2 className="font-semibold">
+            <Link href="/colonias" className="hover:underline underline-offset-4">
+              Colonias
+            </Link>
+          </h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-tinta-suave">
             {COLONIAS.map((c) => (
               <li key={c.slug}>
-                <Link href={`/propiedades?colonia=${c.slug}`} className="hover:text-tinta hover:underline">
+                <Link href={`/colonias/${c.slug}`} className="hover:text-tinta hover:underline">
                   {c.nombre}
                 </Link>
               </li>
@@ -31,8 +35,8 @@ export function PiePagina() {
         <div>
           <h2 className="font-semibold">Sitio de demostración</h2>
           <p className="mt-3 text-tinta-suave">
-            Lindero es una inmobiliaria ficticia. Las propiedades, los precios y los teléfonos no son
-            reales. Sitio hecho por{" "}
+            Lindero es una inmobiliaria ficticia. Las propiedades, los precios y los teléfonos no son reales.
+            Sitio hecho por{" "}
             <a href="https://filibertosanudo.dev" className="text-tinta underline underline-offset-2">
               Filiberto Sañudo
             </a>

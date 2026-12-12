@@ -43,13 +43,7 @@ export function PlanoLote({ frente, fondo, orientacion, variante = "mini", class
   const etiqueta = `Lote de ${fmt(frente)} m de frente por ${fmt(fondo)} m de fondo, fachada al ${orientacion}`;
 
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className={className}
-      role="img"
-      aria-label={etiqueta}
-      fill="none"
-    >
+    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={etiqueta} fill="none">
       <rect
         x={x}
         y={y}
@@ -64,16 +58,58 @@ export function PlanoLote({ frente, fondo, orientacion, variante = "mini", class
       {completo && (
         <g className="fill-tinta-suave text-[11px]" style={{ fontVariantNumeric: "tabular-nums" }}>
           {/* Cota del frente */}
-          <line x1={x} y1={y + h + 14} x2={x + w} y2={y + h + 14} className="stroke-tinta-suave" strokeWidth={0.75} />
-          <line x1={x} y1={y + h + 9} x2={x} y2={y + h + 19} className="stroke-tinta-suave" strokeWidth={0.75} />
-          <line x1={x + w} y1={y + h + 9} x2={x + w} y2={y + h + 19} className="stroke-tinta-suave" strokeWidth={0.75} />
+          <line
+            x1={x}
+            y1={y + h + 14}
+            x2={x + w}
+            y2={y + h + 14}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
+          <line
+            x1={x}
+            y1={y + h + 9}
+            x2={x}
+            y2={y + h + 19}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
+          <line
+            x1={x + w}
+            y1={y + h + 9}
+            x2={x + w}
+            y2={y + h + 19}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
           <text x={x + w / 2} y={y + h + 30} textAnchor="middle">
             {fmt(frente)} m
           </text>
           {/* Cota del fondo */}
-          <line x1={x + w + 14} y1={y} x2={x + w + 14} y2={y + h} className="stroke-tinta-suave" strokeWidth={0.75} />
-          <line x1={x + w + 9} y1={y} x2={x + w + 19} y2={y} className="stroke-tinta-suave" strokeWidth={0.75} />
-          <line x1={x + w + 9} y1={y + h} x2={x + w + 19} y2={y + h} className="stroke-tinta-suave" strokeWidth={0.75} />
+          <line
+            x1={x + w + 14}
+            y1={y}
+            x2={x + w + 14}
+            y2={y + h}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
+          <line
+            x1={x + w + 9}
+            y1={y}
+            x2={x + w + 19}
+            y2={y}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
+          <line
+            x1={x + w + 9}
+            y1={y + h}
+            x2={x + w + 19}
+            y2={y + h}
+            className="stroke-tinta-suave"
+            strokeWidth={0.75}
+          />
           <text
             x={x + w + 30}
             y={y + h / 2}

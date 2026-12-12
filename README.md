@@ -51,17 +51,29 @@ sistema de la serie por giro de negocio, después de
   plazo y tasa: pago mensual, gastos de escrituración, lo que se necesita para
   empezar y el ingreso que suelen pedir los bancos. En las rentas, lo que se
   paga al firmar.
+- **Mapa de propiedades.** En el buscador, cambia de lista a mapa: cada
+  propiedad es un precio sobre el mapa y al tocarlo aparece su tarjeta. La
+  ubicación es aproximada, como en cualquier portal. Leaflet con mapa base de
+  CARTO y OpenStreetMap, sin llaves ni costo.
+- **Guardadas y comparador.** El marcador de cada tarjeta guarda la propiedad
+  en el navegador del visitante, sin cuenta. Desde Guardadas se eligen hasta 3
+  para verlas lado a lado: precio por m², frente y fondo, sol en la fachada,
+  extras y pago mensual estimado.
+- **Una página por colonia** con su descripción, rangos de precio, precio
+  promedio por m², mapa y propiedades, y un índice de colonias con mapa
+  numerado. Son las páginas que mejor posicionan en Google ("casas en venta en
+  Pitic").
 - **SEO:** título y descripción por página, datos estructurados
-  (`RealEstateAgent`), `sitemap.xml` y `robots.txt`, imágenes optimizadas.
+  (`RealEstateAgent`, `BreadcrumbList`), `sitemap.xml` y `robots.txt`, imágenes optimizadas.
 - **Pensado para el celular:** menús nativos, botón de WhatsApp siempre a la
   mano, respeta "reducir movimiento".
 
 ## Próximos pasos
 
 - [x] Ficha completa: asoleamiento y calculadora de crédito.
-- [ ] Mapa de propiedades con OpenStreetMap.
-- [ ] Favoritos y comparador.
-- [ ] Una página por colonia.
+- [x] Mapa de propiedades con OpenStreetMap.
+- [x] Favoritos y comparador.
+- [x] Una página por colonia.
 - [ ] Fase 2: panel para los asesores (alta de propiedades, prospectos, agenda
       de visitas) y modo demo, como en Marea y Voltio.
 
@@ -87,6 +99,9 @@ npm run lint
 | `components/PlanoLote.tsx` | El plano del lote a escala |
 | `lib/sol.ts`, `components/Asoleamiento.tsx` | Posición del sol y el diagrama de asoleamiento |
 | `lib/credito.ts`, `components/CalculadoraCredito.tsx` | La calculadora de crédito |
+| `components/MapaPropiedades.tsx`, `components/MapaColonias.tsx` | Los mapas |
+| `lib/guardadas.ts`, `components/Comparador.tsx` | Guardadas (en `localStorage`) y el comparador |
+| `app/colonias/` | Índice y páginas por colonia |
 | `docs/DISENO.md` | Colores, tipografía y reglas de diseño |
 
 Para adaptarlo a un cliente real se cambian `lib/negocio.ts`, el inventario y

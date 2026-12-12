@@ -41,8 +41,7 @@ export function posicionSol(dia: number, minutos: number, lugar = HERMOSILLO): P
 
   const lat = rad(lugar.latitud);
   const dec = rad(declinacion);
-  const senoAltura =
-    Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(anguloHorario);
+  const senoAltura = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(anguloHorario);
   const altura = grad(Math.asin(senoAltura));
   const azimut = normal360(
     grad(

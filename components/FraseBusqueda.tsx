@@ -77,8 +77,7 @@ export function FraseBusqueda({
         // Los topes de venta no sirven para renta: al cambiar se quita el tope.
         onChange={(v) => cambiar({ operacion: v as Filtros["operacion"], max: null })}
       />{" "}
-      en{" "}
-      {/* La coma y el punto van pegados a su campo, nunca solos en otra línea. */}
+      en {/* La coma y el punto van pegados a su campo, nunca solos en otra línea. */}
       <span className="whitespace-nowrap">
         <Campo
           etiqueta="Colonia"

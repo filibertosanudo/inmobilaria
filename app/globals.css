@@ -133,3 +133,82 @@ body {
     opacity: 1;
   }
 }
+
+/* Mapa: marcadores con el precio, y el mapa base un poco más apagado. */
+.pin-lindero {
+  background: none;
+  border: 0;
+}
+.pin-precio {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-tinta);
+  color: var(--color-cal);
+  font: 600 13px/1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgb(31 42 36 / 0.3);
+  cursor: pointer;
+}
+.pin-precio::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--color-tinta);
+}
+.pin-precio.activa {
+  background: var(--color-bugambilia);
+}
+.pin-precio.activa::after {
+  border-top-color: var(--color-bugambilia);
+}
+.leaflet-marker-icon:focus-visible .pin-precio {
+  outline: 2px solid var(--color-palo-oscuro);
+  outline-offset: 2px;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.55);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cal-oscura);
+}
+
+/* Colonias: punto numerado, el nombre aparece al pasar o enfocar */
+.pin-numero {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--color-tinta);
+  color: var(--color-cal);
+  border: 2px solid var(--color-cal);
+  font:
+    600 0.8125rem/1 var(--font-archivo),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgb(31 42 36 / 0.3);
+  cursor: pointer;
+}
+.leaflet-marker-icon:hover .pin-numero,
+.leaflet-marker-icon:focus-visible .pin-numero {
+  background: var(--color-bugambilia);
+}
+.leaflet-tooltip.tip-colonia {
+  font:
+    500 0.875rem/1.2 var(--font-archivo),
+    sans-serif;
+  color: var(--color-tinta);
+  background: var(--color-cal);
+  border: 1px solid var(--color-cantera);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.25rem 0.5rem;
+}

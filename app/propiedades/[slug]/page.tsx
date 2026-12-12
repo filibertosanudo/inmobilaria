@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Asoleamiento } from "@/components/Asoleamiento";
+import { BotonGuardar } from "@/components/BotonGuardar";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
+import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
 import { banos, medidas, precio, titulo } from "@/lib/formato";
 import { enlaceWhatsApp, negocio } from "@/lib/negocio";
@@ -53,14 +55,24 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
 
   return (
     <article className="mx-auto max-w-7xl px-5 pt-4 sm:px-8 lg:pt-8">
-      <Link href="/propiedades" className="text-[15px] text-tinta-suave hover:text-tinta hover:underline underline-offset-4">
+      <Link
+        href="/propiedades"
+        className="text-[15px] text-tinta-suave hover:text-tinta hover:underline underline-offset-4"
+      >
         Volver a la búsqueda
       </Link>
 
       {p.fotos.length > 0 && (
         <div className="mt-5 grid gap-2 sm:grid-cols-[2fr_1fr]">
           <div className="relative aspect-[4/3] bg-cal-oscura sm:row-span-2">
-            <Image src={p.fotos[0]} alt={nombre} fill preload sizes="(min-width: 640px) 66vw, 100vw" className="object-cover" />
+            <Image
+              src={p.fotos[0]}
+              alt={nombre}
+              fill
+              preload
+              sizes="(min-width: 640px) 66vw, 100vw"
+              className="object-cover"
+            />
           </div>
           {p.fotos.slice(1, 3).map((f, i) => (
             <div key={f} className="relative hidden aspect-[4/3] bg-cal-oscura sm:block">
@@ -76,7 +88,10 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
             {p.folio}, {p.operacion === "venta" ? "en venta" : "en renta"}
           </p>
           <h1 className="semiancho mt-1 text-3xl font-semibold sm:text-4xl">{nombre}</h1>
-          <p className="cifras mt-3 text-2xl font-semibold text-bugambilia">{precio(p.precio, p.operacion)}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="cifras text-2xl font-semibold text-bugambilia">{precio(p.precio, p.operacion)}</p>
+            <BotonGuardar slug={p.slug} nombre={nombre} variante="boton" />
+          </div>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">{p.descripcion}</p>
 
           <dl className="cifras mt-8 grid max-w-2xl grid-cols-2 gap-x-8 sm:grid-cols-3">
@@ -125,7 +140,10 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
             o llama al {negocio.telefono} y menciona el folio {p.folio}
           </p>
           <p className="mt-6 text-center text-[15px]">
-            <Link href={`/propiedades?colonia=${p.colonia}${p.operacion === "renta" ? "&op=renta" : ""}`} className="text-palo-oscuro hover:underline underline-offset-4">
+            <Link
+              href={`/colonias/${p.colonia}`}
+              className="text-palo-oscuro hover:underline underline-offset-4"
+            >
               Más propiedades en {nombreColonia(p.colonia)}
             </Link>
           </p>
@@ -147,12 +165,30 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
         </section>
       )}
 
+      <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="donde">
+        <h2 id="donde" className="semiancho text-2xl font-semibold sm:text-3xl">
+          Dónde está
+        </h2>
+        <p className="mt-3 max-w-2xl text-tinta-suave">
+          Ubicación aproximada en{" "}
+          <Link href={`/colonias/${p.colonia}`} className="text-tinta underline underline-offset-2">
+            {nombreColonia(p.colonia)}
+          </Link>
+          . Te damos la dirección exacta al agendar la visita.
+        </p>
+        <MapaPropiedades propiedades={[p]} conTarjeta={false} className="mt-6 h-[320px]" />
+      </section>
+
       <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="dinero">
         <h2 id="dinero" className="semiancho text-2xl font-semibold sm:text-3xl">
           {p.operacion === "venta" ? "Cuánto pagarías al mes" : "Lo que necesitas para entrar"}
         </h2>
         <div className="mt-8">
-          {p.operacion === "venta" ? <CalculadoraCredito precio={p.precio} /> : <CostoDeEntrada renta={p.precio} />}
+          {p.operacion === "venta" ? (
+            <CalculadoraCredito precio={p.precio} />
+          ) : (
+            <CostoDeEntrada renta={p.precio} />
+          )}
         </div>
       </section>
     </article>

@@ -60,8 +60,8 @@ export default function Inicio() {
         <div>
           <BusquedaInicio />
           <p className="mt-8 max-w-md text-tinta-suave">
-            {PROPIEDADES.length} propiedades en {negocio.ciudad}. Cada una con sus medidas, su plano y
-            hacia dónde mira la fachada.
+            {PROPIEDADES.length} propiedades en {negocio.ciudad}. Cada una con sus medidas, su plano y hacia
+            dónde mira la fachada.
           </p>
         </div>
 
@@ -94,10 +94,15 @@ export default function Inicio() {
             </svg>
           </div>
           <figcaption className="mt-5 flex items-baseline justify-between gap-4">
-            <Link href={`/propiedades/${DESTACADA.slug}`} className="font-medium hover:underline underline-offset-4">
+            <Link
+              href={`/propiedades/${DESTACADA.slug}`}
+              className="font-medium hover:underline underline-offset-4"
+            >
               {titulo(DESTACADA)}
             </Link>
-            <span className="cifras font-semibold text-bugambilia">{precio(DESTACADA.precio, DESTACADA.operacion)}</span>
+            <span className="cifras font-semibold text-bugambilia">
+              {precio(DESTACADA.precio, DESTACADA.operacion)}
+            </span>
           </figcaption>
         </figure>
       </section>
@@ -107,7 +112,10 @@ export default function Inicio() {
           <h2 id="recientes" className="semiancho text-2xl font-semibold sm:text-3xl">
             Recién publicadas
           </h2>
-          <Link href="/propiedades" className="font-medium text-palo-oscuro hover:underline underline-offset-4">
+          <Link
+            href="/propiedades"
+            className="font-medium text-palo-oscuro hover:underline underline-offset-4"
+          >
             Ver todas
           </Link>
         </div>
@@ -121,19 +129,28 @@ export default function Inicio() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8" aria-labelledby="colonias">
-        <h2 id="colonias" className="semiancho text-2xl font-semibold sm:text-3xl">
-          Por colonia
-        </h2>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="colonias" className="semiancho text-2xl font-semibold sm:text-3xl">
+            Por colonia
+          </h2>
+          <Link href="/colonias" className="font-medium text-palo-oscuro hover:underline underline-offset-4">
+            Ver en el mapa
+          </Link>
+        </div>
         <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {colonias.map((c) => (
             <li key={c.slug} className="border-t border-cantera">
               <Link
-                href={`/propiedades?colonia=${c.slug}`}
+                href={`/colonias/${c.slug}`}
                 className="group flex items-baseline justify-between gap-4 py-4"
               >
-                <span className="semiancho text-xl font-medium group-hover:underline underline-offset-4">{c.nombre}</span>
+                <span className="semiancho text-xl font-medium group-hover:underline underline-offset-4">
+                  {c.nombre}
+                </span>
                 <span className="cifras text-right text-[15px] text-tinta-suave">
-                  {c.ventaDesde ? `${c.venta} en venta desde ${precio(c.ventaDesde, "venta")}` : `${c.renta} en renta`}
+                  {c.ventaDesde
+                    ? `${c.venta} en venta desde ${precio(c.ventaDesde, "venta")}`
+                    : `${c.renta} en renta`}
                 </span>
               </Link>
             </li>
@@ -148,13 +165,16 @@ export default function Inicio() {
               Sabes cómo es el terreno antes de ir a verlo
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-tinta-suave">
-              Publicamos cada propiedad con su plano a escala: cuánto mide de frente y de fondo, y hacia
-              dónde mira la fachada. En {negocio.ciudad} eso importa: una casa con la fachada al norte no
-              recibe el sol de la tarde en el frente.
+              Publicamos cada propiedad con su plano a escala: cuánto mide de frente y de fondo, y hacia dónde
+              mira la fachada. En {negocio.ciudad} eso importa: una casa con la fachada al norte no recibe el
+              sol de la tarde en el frente.
             </p>
             <p className="mt-4 text-tinta-suave">
               Este es el lote de la{" "}
-              <Link href={`/propiedades/${EJEMPLO_PLANO.slug}`} className="text-tinta underline underline-offset-2">
+              <Link
+                href={`/propiedades/${EJEMPLO_PLANO.slug}`}
+                className="text-tinta underline underline-offset-2"
+              >
                 {EJEMPLO_PLANO.tipo} en {nombreColonia(EJEMPLO_PLANO.colonia)}
               </Link>
               : {medidas(EJEMPLO_PLANO)}, fachada al {EJEMPLO_PLANO.orientacion}.
@@ -170,7 +190,11 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section id="vender" className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 sm:px-8" aria-labelledby="vender-titulo">
+      <section
+        id="vender"
+        className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 sm:px-8"
+        aria-labelledby="vender-titulo"
+      >
         <div className="max-w-2xl">
           <h2 id="vender-titulo" className="semiancho text-2xl font-semibold sm:text-3xl">
             ¿Vas a vender o rentar tu casa?

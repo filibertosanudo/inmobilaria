@@ -36,3 +36,11 @@ export function medidas(p: Propiedad): string | null {
   const n = (x: number) => x.toLocaleString("es-MX", { maximumFractionDigits: 1 });
   return `${n(p.frente)} × ${n(p.fondo)} m`;
 }
+
+/** Para los marcadores del mapa: "$7.5 M", "$32 mil". */
+export function precioCorto(monto: number, operacion: Operacion): string {
+  if (operacion === "renta" || monto < 1_000_000) {
+    return `$${Math.round(monto / 1000).toLocaleString("es-MX")} mil`;
+  }
+  return `$${(monto / 1_000_000).toLocaleString("es-MX", { maximumFractionDigits: 1 })} M`;
+}

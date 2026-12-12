@@ -1,0 +1,153 @@
+"use client";
+
+import "leaflet/dist/leaflet.css";
+import type * as Leaflet from "leaflet";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { banos, precio, precioCorto, titulo } from "@/lib/formato";
+import { ubicacion, type Propiedad } from "@/lib/propiedades";
+
+/**
+ * Las propiedades en un mapa de Hermosillo, con su precio en cada marcador.
+ * Leaflet se carga solo en el navegador; el mapa base es de CARTO, sobre
+ * datos de OpenStreetMap.
+ */
+
+export const MAPA_BASE = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+export const ATRIBUCION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+export const HERMOSILLO: [number, number] = [29.1, -110.98];
+
+export const escaparHtml = (t: string) =>
+  t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export function MapaPropiedades({
+  propiedades,
+  className,
+  conTarjeta = true,
+}: {
+  propiedades: Propiedad[];
+  className?: string;
+  /** Al tocar un marcador, una tarjeta con la foto y el enlace a la ficha. */
+  conTarjeta?: boolean;
+}) {
+  const contenedor = useRef<HTMLDivElement>(null);
+  const mapa = useRef<Leaflet.Map | null>(null);
+  const capa = useRef<Leaflet.LayerGroup | null>(null);
+  const [L, setL] = useState<typeof Leaflet | null>(null);
+  const [elegida, setElegida] = useState<string | null>(null);
+
+  // Crear el mapa una sola vez.
+  useEffect(() => {
+    let vigente = true;
+    import("leaflet").then((modulo) => {
+      if (!vigente || !contenedor.current) return;
+      const leaflet = modulo.default;
+      const m = leaflet.map(contenedor.current, {
+        center: HERMOSILLO,
+        zoom: 12,
+        scrollWheelZoom: false,
+        zoomSnap: 0.25,
+      });
+      leaflet
+        .tileLayer(MAPA_BASE, {
+          attribution: ATRIBUCION,
+          subdomains: "abcd",
+          maxZoom: 19,
+        })
+        .addTo(m);
+      capa.current = leaflet.layerGroup().addTo(m);
+      mapa.current = m;
+      setL(leaflet);
+    });
+    return () => {
+      vigente = false;
+      mapa.current?.remove();
+      mapa.current = null;
+    };
+  }, []);
+
+  const clave = propiedades.map((p) => p.slug).join(",");
+
+  // Los marcadores, cada vez que cambian los resultados o la elegida.
+  useEffect(() => {
+    if (!L || !mapa.current || !capa.current) return;
+    capa.current.clearLayers();
+    const puntos: [number, number][] = [];
+    for (const p of propiedades) {
+      const { lat, lng } = ubicacion(p);
+      puntos.push([lat, lng]);
+      const activa = p.slug === elegida;
+      const icono = L.divIcon({
+        className: "pin-lindero",
+        html: `<span class="pin-precio${activa ? " activa" : ""}">${escaparHtml(precioCorto(p.precio, p.operacion))}</span>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      L.marker([lat, lng], {
+        icon: icono,
+        title: `${titulo(p)}, ${precio(p.precio, p.operacion)}`,
+        zIndexOffset: activa ? 1000 : 0,
+        riseOnHover: true,
+        keyboard: conTarjeta,
+        interactive: conTarjeta,
+      })
+        .on("click", () => setElegida(p.slug))
+        .addTo(capa.current);
+    }
+    return () => {
+      capa.current?.clearLayers();
+    };
+  }, [L, clave, elegida, conTarjeta]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Encuadrar cuando cambian los resultados (no al elegir una).
+  useEffect(() => {
+    if (!L || !mapa.current || propiedades.length === 0) return;
+    const limites = L.latLngBounds(
+      propiedades.map((p) => {
+        const { lat, lng } = ubicacion(p);
+        return [lat, lng] as [number, number];
+      }),
+    );
+    mapa.current.fitBounds(limites, {
+      padding: [48, 48],
+      maxZoom: 16,
+      animate: false,
+    });
+  }, [L, clave]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const p = conTarjeta ? propiedades.find((x) => x.slug === elegida) : undefined;
+
+  return (
+    <div className={`relative isolate overflow-hidden bg-cal-oscura ${className ?? ""}`}>
+      <div ref={contenedor} className="absolute inset-0" aria-label="Mapa de propiedades" role="region" />
+      {p && (
+        <div className="absolute inset-x-3 bottom-3 z-[1000] flex gap-3 bg-cal p-3 shadow-[0_8px_30px_-8px_rgb(31_42_36/0.5)] sm:right-auto sm:w-[380px]">
+          <div className="relative aspect-[4/3] w-28 shrink-0 bg-cal-oscura">
+            {p.fotos[0] && <Image src={p.fotos[0]} alt="" fill sizes="112px" className="object-cover" />}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="cifras font-semibold text-bugambilia">{precio(p.precio, p.operacion)}</p>
+            <Link href={`/propiedades/${p.slug}`} className="font-medium hover:underline underline-offset-4">
+              {titulo(p)}
+            </Link>
+            <p className="cifras mt-0.5 text-[14px] text-tinta-suave">
+              {p.tipo === "terreno"
+                ? `${p.terreno}\u00a0m² de terreno`
+                : `${p.recamaras}\u00a0rec., ${banos(p.banos)}\u00a0baños, ${p.construccion}\u00a0m²`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setElegida(null)}
+            aria-label="Cerrar"
+            className="-mt-1 -mr-1 grid size-8 shrink-0 place-items-center text-xl leading-none text-tinta-suave hover:text-tinta"
+          >
+            ×
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

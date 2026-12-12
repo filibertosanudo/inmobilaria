@@ -13,6 +13,7 @@ import {
  * para que una búsqueda se pueda mandar por WhatsApp tal cual.
  */
 export type Orden = "recientes" | "precio-asc" | "precio-desc" | "terreno";
+export type Vista = "lista" | "mapa";
 
 export type Filtros = {
   tipo: Tipo;
@@ -25,6 +26,7 @@ export type Filtros = {
   banos: number;
   extras: Extra[];
   orden: Orden;
+  vista: Vista;
 };
 
 export const FILTROS_INICIALES: Filtros = {
@@ -36,11 +38,17 @@ export const FILTROS_INICIALES: Filtros = {
   banos: 0,
   extras: [],
   orden: "recientes",
+  vista: "lista",
 };
 
 export const TIPOS: { valor: Tipo; conArticulo: string; singular: string; plural: string }[] = [
   { valor: "casa", conArticulo: "una casa", singular: "casa", plural: "casas" },
-  { valor: "departamento", conArticulo: "un departamento", singular: "departamento", plural: "departamentos" },
+  {
+    valor: "departamento",
+    conArticulo: "un departamento",
+    singular: "departamento",
+    plural: "departamentos",
+  },
   { valor: "terreno", conArticulo: "un terreno", singular: "terreno", plural: "terrenos" },
 ];
 
@@ -81,6 +89,7 @@ export function leerFiltros(params: URLSearchParams): Filtros {
     banos: entero(params.get("banos"), 0, 5),
     extras: (params.get("extras") ?? "").split(",").filter(esExtra),
     orden: esOrden(orden) ? orden : "recientes",
+    vista: params.get("vista") === "mapa" ? "mapa" : "lista",
   };
 }
 
@@ -95,6 +104,7 @@ export function urlBusqueda(f: Filtros): string {
   if (f.banos) p.set("banos", String(f.banos));
   if (f.extras.length) p.set("extras", f.extras.join(","));
   if (f.orden !== "recientes") p.set("orden", f.orden);
+  if (f.vista === "mapa") p.set("vista", "mapa");
   const qs = p.toString();
   return qs ? `/propiedades?${qs}` : "/propiedades";
 }
