@@ -22,6 +22,9 @@ sistema de la serie por giro de negocio, después de
   <img src="docs/capturas/movil-buscador.jpg" alt="El buscador en el celular" width="24%">
   <img src="docs/capturas/ficha.jpg" alt="La ficha de una casa, con el plano del lote" width="70%">
   <img src="docs/capturas/movil-recientes.jpg" alt="Propiedades recientes en el celular" width="24%">
+  <img src="docs/capturas/asoleamiento.jpg" alt="Cómo le pega el sol a la casa a cada hora" width="70%">
+  <img src="docs/capturas/movil-asoleamiento.jpg" alt="El asoleamiento en el celular" width="24%">
+  <img src="docs/capturas/credito.jpg" alt="La calculadora de crédito" width="70%">
 </p>
 </details>
 
@@ -37,8 +40,17 @@ sistema de la serie por giro de negocio, después de
 - **El plano del lote** en cada propiedad: frente, fondo y hacia dónde mira la
   fachada, dibujado a escala. Los terrenos, que no tienen fotos, se muestran
   con su plano.
-- **Ficha de cada propiedad** con galería, datos, plano y un botón de WhatsApp
-  con el mensaje ya escrito y el folio.
+- **Ficha de cada propiedad** con galería, datos y un botón de WhatsApp con el
+  mensaje ya escrito y el folio.
+- **Cómo le pega el sol.** La casa vista desde arriba, con la trayectoria real
+  del sol en Hermosillo. Se mueve la hora y la época del año (junio, marzo y
+  septiembre, diciembre) y se ve qué lados reciben sol; además dice a qué horas
+  le pega a cada lado. En una ciudad de 45 °C es lo que más pregunta quien
+  compra. Cálculo en `lib/sol.ts`.
+- **Cuánto pagarías al mes.** Calculadora de crédito bancario con enganche,
+  plazo y tasa: pago mensual, gastos de escrituración, lo que se necesita para
+  empezar y el ingreso que suelen pedir los bancos. En las rentas, lo que se
+  paga al firmar.
 - **SEO:** título y descripción por página, datos estructurados
   (`RealEstateAgent`), `sitemap.xml` y `robots.txt`, imágenes optimizadas.
 - **Pensado para el celular:** menús nativos, botón de WhatsApp siempre a la
@@ -46,8 +58,7 @@ sistema de la serie por giro de negocio, después de
 
 ## Próximos pasos
 
-- [ ] Ficha completa: asoleamiento (cómo le pega el sol a la casa durante el
-      día) y calculadora de crédito.
+- [x] Ficha completa: asoleamiento y calculadora de crédito.
 - [ ] Mapa de propiedades con OpenStreetMap.
 - [ ] Favoritos y comparador.
 - [ ] Una página por colonia.
@@ -74,6 +85,8 @@ npm run lint
 | `lib/negocio.ts` | Nombre, teléfono, WhatsApp y dirección del cliente |
 | `components/FraseBusqueda.tsx` | La frase del buscador |
 | `components/PlanoLote.tsx` | El plano del lote a escala |
+| `lib/sol.ts`, `components/Asoleamiento.tsx` | Posición del sol y el diagrama de asoleamiento |
+| `lib/credito.ts`, `components/CalculadoraCredito.tsx` | La calculadora de crédito |
 | `docs/DISENO.md` | Colores, tipografía y reglas de diseño |
 
 Para adaptarlo a un cliente real se cambian `lib/negocio.ts`, el inventario y

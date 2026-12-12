@@ -21,6 +21,7 @@ Tomados de una casa de Hermosillo. Están en `app/globals.css`.
 | Palo verde oscuro | `#4f6a26` | Enlaces y filtros activos (contraste suficiente) |
 | Cantera | `#c9bca8` | Divisiones y bordes |
 | Bugambilia | `#b8336a` | Solo precios y el botón de WhatsApp |
+| Sol | `#e09a1b` | Solo el sol del asoleamiento y las paredes que ilumina |
 
 Se descartó a propósito el fondo crema con acento terracota: es el estilo que
 más se repite en sitios hechos con plantilla o con IA.

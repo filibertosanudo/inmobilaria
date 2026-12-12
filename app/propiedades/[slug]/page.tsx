@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Asoleamiento } from "@/components/Asoleamiento";
+import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
 import { PlanoLote } from "@/components/PlanoLote";
 import { banos, medidas, precio, titulo } from "@/lib/formato";
 import { enlaceWhatsApp, negocio } from "@/lib/negocio";
@@ -28,6 +30,7 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
   if (!p) notFound();
 
   const nombre = titulo(p);
+  const conAsoleamiento = p.tipo === "casa" && Boolean(p.frente && p.fondo);
   const datos: [string, string][] = [
     ...(p.tipo !== "terreno"
       ? ([
@@ -100,8 +103,9 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
         </div>
 
         <aside className="lg:sticky lg:top-8 lg:self-start">
-          {p.frente && p.fondo && (
-            <div className="bg-cal-oscura p-6">
+          {/* En casas el lote ya aparece en el asoleamiento; aquí, solo en terrenos. */}
+          {p.frente && p.fondo && !conAsoleamiento && (
+            <div className="mb-6 bg-cal-oscura p-6">
               <PlanoLote
                 frente={p.frente}
                 fondo={p.fondo}
@@ -113,7 +117,7 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           )}
           <a
             href={enlaceWhatsApp(mensaje)}
-            className="mt-6 block rounded-full bg-bugambilia px-6 py-3.5 text-center text-lg font-medium text-white hover:bg-bugambilia-oscura"
+            className="block rounded-full bg-bugambilia px-6 py-3.5 text-center text-lg font-medium text-white hover:bg-bugambilia-oscura"
           >
             Preguntar por WhatsApp
           </a>
@@ -127,6 +131,30 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           </p>
         </aside>
       </div>
+
+      {conAsoleamiento && (
+        <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="sol">
+          <h2 id="sol" className="semiancho text-2xl font-semibold sm:text-3xl">
+            Cómo le pega el sol
+          </h2>
+          <p className="mt-3 max-w-2xl text-tinta-suave">
+            La casa vista desde arriba, con la calle abajo. Mueve la hora y la época del año para ver qué
+            lados reciben sol.
+          </p>
+          <div className="mt-8">
+            <Asoleamiento frente={p.frente!} fondo={p.fondo!} orientacion={p.orientacion} />
+          </div>
+        </section>
+      )}
+
+      <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="dinero">
+        <h2 id="dinero" className="semiancho text-2xl font-semibold sm:text-3xl">
+          {p.operacion === "venta" ? "Cuánto pagarías al mes" : "Lo que necesitas para entrar"}
+        </h2>
+        <div className="mt-8">
+          {p.operacion === "venta" ? <CalculadoraCredito precio={p.precio} /> : <CostoDeEntrada renta={p.precio} />}
+        </div>
+      </section>
     </article>
   );
 }

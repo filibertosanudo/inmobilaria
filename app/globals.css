@@ -14,6 +14,8 @@
   --color-cantera: #c9bca8;
   --color-bugambilia: #b8336a;
   --color-bugambilia-oscura: #962553;
+  /* Solo para el sol en el asoleamiento: trazos y puntos, nunca texto. */
+  --color-sol: #e09a1b;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
