@@ -1,0 +1,85 @@
+# Lindero · sitio para una inmobiliaria
+
+Sitio de una inmobiliaria de Hermosillo para buscar casas, departamentos y
+terrenos en venta y renta. **Lindero es un cliente ficticio**: el sitio se hizo
+como pieza de portafolio, para enseñar lo que se le puede construir a una
+inmobiliaria real.
+
+Hecho por [Filiberto Sañudo](https://github.com/filibertosanudo). Es el tercer
+sistema de la serie por giro de negocio, después de
+[Marea](https://github.com/filibertosanudo/marea-restaurant) (restaurantes) y
+[Voltio](https://github.com/filibertosanudo/voltio) (talleres de reparación).
+
+<p align="center">
+  <img src="docs/capturas/inicio.jpg" alt="El inicio, con el buscador escrito como frase" width="70%">
+  <img src="docs/capturas/movil-inicio.jpg" alt="El inicio en el celular" width="24%">
+</p>
+
+<details>
+<summary>Más pantallas</summary>
+<p align="center">
+  <img src="docs/capturas/buscador.jpg" alt="Resultados con filtros" width="70%">
+  <img src="docs/capturas/movil-buscador.jpg" alt="El buscador en el celular" width="24%">
+  <img src="docs/capturas/ficha.jpg" alt="La ficha de una casa, con el plano del lote" width="70%">
+  <img src="docs/capturas/movil-recientes.jpg" alt="Propiedades recientes en el celular" width="24%">
+</p>
+</details>
+
+## Qué tiene
+
+- **Un buscador escrito como frase.** *"Busco una casa en venta en Pitic,
+  hasta $5 millones."* Cada parte es un menú, y el botón cuenta en vivo cuántas
+  propiedades hay. Si no hay ninguna, sugiere la búsqueda más amplia que sí
+  tiene resultados.
+- **Resultados con filtros:** recámaras, baños y lo que en Hermosillo importa:
+  alberca, minisplits, paneles solares, cochera techada. Los filtros viven en
+  la URL, así que una búsqueda se comparte por WhatsApp tal cual.
+- **El plano del lote** en cada propiedad: frente, fondo y hacia dónde mira la
+  fachada, dibujado a escala. Los terrenos, que no tienen fotos, se muestran
+  con su plano.
+- **Ficha de cada propiedad** con galería, datos, plano y un botón de WhatsApp
+  con el mensaje ya escrito y el folio.
+- **SEO:** título y descripción por página, datos estructurados
+  (`RealEstateAgent`), `sitemap.xml` y `robots.txt`, imágenes optimizadas.
+- **Pensado para el celular:** menús nativos, botón de WhatsApp siempre a la
+  mano, respeta "reducir movimiento".
+
+## Próximos pasos
+
+- [ ] Ficha completa: asoleamiento (cómo le pega el sol a la casa durante el
+      día) y calculadora de crédito.
+- [ ] Mapa de propiedades con OpenStreetMap.
+- [ ] Favoritos y comparador.
+- [ ] Una página por colonia.
+- [ ] Fase 2: panel para los asesores (alta de propiedades, prospectos, agenda
+      de visitas) y modo demo, como en Marea y Voltio.
+
+## Desarrollo
+
+Next.js 16 (App Router), TypeScript y Tailwind CSS 4. En esta fase no hay base
+de datos: las propiedades están en `lib/propiedades.ts`, y el sitio se genera
+completo como estático, así que se puede publicar gratis en Vercel.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # compila y genera las páginas
+npm run lint
+```
+
+| Ruta | Qué es |
+|---|---|
+| `lib/propiedades.ts` | El inventario de muestra, las colonias y los extras |
+| `lib/busqueda.ts` | Filtros, lectura y escritura de la URL, orden |
+| `lib/negocio.ts` | Nombre, teléfono, WhatsApp y dirección del cliente |
+| `components/FraseBusqueda.tsx` | La frase del buscador |
+| `components/PlanoLote.tsx` | El plano del lote a escala |
+| `docs/DISENO.md` | Colores, tipografía y reglas de diseño |
+
+Para adaptarlo a un cliente real se cambian `lib/negocio.ts`, el inventario y
+las fotos de `public/fotos`.
+
+## Créditos
+
+Las fotos son de [Unsplash](https://unsplash.com) y se usan bajo su licencia.
+La tipografía es [Archivo](https://fonts.google.com/specimen/Archivo), de Omnibus-Type.
