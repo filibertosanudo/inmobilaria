@@ -19,6 +19,41 @@ export const ATRIBUCION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 export const HERMOSILLO: [number, number] = [29.1, -110.98];
 
+const PLURAL = { casa: "casas", departamento: "departamentos", terreno: "terrenos" } as const;
+
+/** Ancho aproximado de una etiqueta de precio, en píxeles, para saber si dos se enciman. */
+const anchoEtiqueta = (texto: string) => 18 + texto.length * 8.5;
+
+type Grupo = { miembros: Propiedad[]; lat: number; lng: number };
+
+/**
+ * Junta las propiedades cuyas etiquetas se enciman al zoom actual. Las
+ * etiquetas cuelgan del punto con el mismo desplazamiento, así que basta con
+ * comparar los puntos en pantalla.
+ */
+function agrupar(mapa: Leaflet.Map, propiedades: Propiedad[], zoom: number): Grupo[] {
+  const puntos = propiedades.map((p) => {
+    const { lat, lng } = ubicacion(p);
+    const px = mapa.project([lat, lng], zoom);
+    return { p, lat, lng, x: px.x, y: px.y, ancho: anchoEtiqueta(precioCorto(p.precio, p.operacion)) };
+  });
+  const seEnciman = (a: (typeof puntos)[number], b: (typeof puntos)[number]) =>
+    Math.abs(a.x - b.x) < (a.ancho + b.ancho) / 2 + 4 && Math.abs(a.y - b.y) < 32;
+  const grupos: (typeof puntos)[] = [];
+  for (const punto of puntos) {
+    const juntos = grupos.filter((g) => g.some((otro) => seEnciman(punto, otro)));
+    // Si toca a varios grupos, se vuelven uno solo.
+    const unido = juntos.flat().concat(punto);
+    for (const g of juntos) grupos.splice(grupos.indexOf(g), 1);
+    grupos.push(unido);
+  }
+  return grupos.map((g) => ({
+    miembros: g.map((x) => x.p),
+    lat: g.reduce((s, x) => s + x.lat, 0) / g.length,
+    lng: g.reduce((s, x) => s + x.lng, 0) / g.length,
+  }));
+}
+
 export const escaparHtml = (t: string) =>
   t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -37,6 +72,7 @@ export function MapaPropiedades({
   const capa = useRef<Leaflet.LayerGroup | null>(null);
   const [L, setL] = useState<typeof Leaflet | null>(null);
   const [elegida, setElegida] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(12);
 
   // Crear el mapa una sola vez.
   useEffect(() => {
@@ -58,6 +94,7 @@ export function MapaPropiedades({
         })
         .addTo(m);
       capa.current = leaflet.layerGroup().addTo(m);
+      m.on("zoomend", () => setZoom(m.getZoom()));
       mapa.current = m;
       setL(leaflet);
     });
@@ -70,14 +107,45 @@ export function MapaPropiedades({
 
   const clave = propiedades.map((p) => p.slug).join(",");
 
-  // Los marcadores, cada vez que cambian los resultados o la elegida.
+  // Los marcadores, cada vez que cambian los resultados, la elegida o el zoom.
   useEffect(() => {
     if (!L || !mapa.current || !capa.current) return;
     capa.current.clearLayers();
-    const puntos: [number, number][] = [];
-    for (const p of propiedades) {
-      const { lat, lng } = ubicacion(p);
-      puntos.push([lat, lng]);
+    const m = mapa.current;
+    for (const grupo of agrupar(m, propiedades, zoom)) {
+      if (grupo.miembros.length > 1) {
+        const tipos = new Set(grupo.miembros.map((x) => x.tipo));
+        const nombre = tipos.size === 1 ? PLURAL[grupo.miembros[0].tipo] : "propiedades";
+        const texto = `${grupo.miembros.length} ${nombre}`;
+        const activa = grupo.miembros.some((x) => x.slug === elegida);
+        L.marker([grupo.lat, grupo.lng], {
+          icon: L.divIcon({
+            className: "pin-lindero",
+            html: `<span class="pin-precio grupo${activa ? " activa" : ""}">${escaparHtml(texto)}</span>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+          }),
+          title: `${texto}: ${grupo.miembros.map((x) => precioCorto(x.precio, x.operacion)).join(", ")}. Acercar`,
+          zIndexOffset: activa ? 1000 : 500,
+          riseOnHover: true,
+          keyboard: conTarjeta,
+          interactive: conTarjeta,
+        })
+          .on("click", () =>
+            m.fitBounds(
+              L.latLngBounds(
+                grupo.miembros.map((x) => {
+                  const { lat, lng } = ubicacion(x);
+                  return [lat, lng] as [number, number];
+                }),
+              ),
+              { padding: [80, 80], maxZoom: 18 },
+            ),
+          )
+          .addTo(capa.current);
+        continue;
+      }
+      const p = grupo.miembros[0];
       const activa = p.slug === elegida;
       const icono = L.divIcon({
         className: "pin-lindero",
@@ -85,7 +153,7 @@ export function MapaPropiedades({
         iconSize: [0, 0],
         iconAnchor: [0, 0],
       });
-      L.marker([lat, lng], {
+      L.marker([grupo.lat, grupo.lng], {
         icon: icono,
         title: `${titulo(p)}, ${precio(p.precio, p.operacion)}`,
         zIndexOffset: activa ? 1000 : 0,
@@ -99,7 +167,7 @@ export function MapaPropiedades({
     return () => {
       capa.current?.clearLayers();
     };
-  }, [L, clave, elegida, conTarjeta]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [L, clave, elegida, conTarjeta, zoom]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Encuadrar cuando cambian los resultados (no al elegir una).
   useEffect(() => {

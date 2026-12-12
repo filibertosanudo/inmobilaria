@@ -36,6 +36,11 @@ export type Colonia = {
   /** Centro aproximado de la colonia. */
   lat: number;
   lng: number;
+  /**
+   * Precio de referencia por m² construido de una casa de 5 a 15 años en buen
+   * estado. Lo usa la calculadora de "¿Cuánto vale tu casa?".
+   */
+  m2Referencia: number;
 };
 
 export const COLONIAS: Colonia[] = [
@@ -45,6 +50,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Calles arboladas y casas amplias en una de las colonias más tradicionales de la ciudad.",
     lat: 29.0905,
     lng: -110.9575,
+    m2Referencia: 20500,
   },
   {
     slug: "los-lagos",
@@ -52,6 +58,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Privadas con vigilancia, áreas verdes y casas de dos y tres plantas.",
     lat: 29.0935,
     lng: -111.0125,
+    m2Referencia: 20500,
   },
   {
     slug: "country-club",
@@ -59,6 +66,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Junto al campo de golf, con lotes grandes y casas de autor.",
     lat: 29.0985,
     lng: -110.9445,
+    m2Referencia: 21500,
   },
   {
     slug: "valle-grande",
@@ -66,6 +74,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Casas nuevas al norte de la ciudad, buscadas por familias que compran su primera casa.",
     lat: 29.1355,
     lng: -110.9805,
+    m2Referencia: 18500,
   },
   {
     slug: "la-encantada",
@@ -73,6 +82,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Privadas tranquilas con casas recientes y lotes listos para construir.",
     lat: 29.1235,
     lng: -111.0245,
+    m2Referencia: 17500,
   },
   {
     slug: "puerta-real",
@@ -80,6 +90,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Privadas con acceso controlado y parques, con casas a precios accesibles.",
     lat: 29.1275,
     lng: -111.0405,
+    m2Referencia: 17000,
   },
   {
     slug: "centenario",
@@ -87,6 +98,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Colonia consolidada cerca del centro, con terrenos amplios y árboles grandes.",
     lat: 29.0845,
     lng: -110.9685,
+    m2Referencia: 16500,
   },
   {
     slug: "san-benito",
@@ -94,6 +106,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "Céntrica, con escuelas, comercios y hospitales a pocos minutos.",
     lat: 29.0965,
     lng: -110.9695,
+    m2Referencia: 17500,
   },
   {
     slug: "modelo",
@@ -101,6 +114,7 @@ export const COLONIAS: Colonia[] = [
     descripcion: "A unos pasos de la Universidad de Sonora; de las más buscadas para rentar.",
     lat: 29.0835,
     lng: -110.9525,
+    m2Referencia: 16500,
   },
 ];
 
@@ -271,7 +285,7 @@ export const PROPIEDADES: Propiedad[] = [
     extras: ["jardin", "cochera-techada", "estudio", "alberca"],
     fotos: ["/fotos/casa-04.jpg", "/fotos/int-02.jpg"],
     descripcion:
-      "Casa de los años noventa remodelada en 2024: instalación eléctrica, impermeabilizante y cocina. Jardín con árboles grandes que dan sombra a la fachada.",
+      "Casa estilo hacienda de los años noventa, remodelada en 2024: instalación eléctrica, impermeabilizante y cocina. Portal de arcos frente a la alberca y árboles grandes que dan sombra.",
     publicada: "2026-11-28",
   },
   {

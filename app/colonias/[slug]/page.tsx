@@ -5,7 +5,7 @@ import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { TarjetaPropiedad } from "@/components/TarjetaPropiedad";
 import { ordenar } from "@/lib/busqueda";
 import { precio } from "@/lib/formato";
-import { negocio } from "@/lib/negocio";
+import { compartir, negocio } from "@/lib/negocio";
 import { COLONIAS, PROPIEDADES, coloniaPorSlug, type Propiedad } from "@/lib/propiedades";
 
 export function generateStaticParams() {
@@ -39,10 +39,13 @@ export async function generateMetadata({ params }: PageProps<"/colonias/[slug]">
   const c = coloniaPorSlug((await params).slug);
   if (!c) return {};
   const { venta, renta } = datosDe(c.slug);
+  const titulo = `Casas en venta y renta en ${c.nombre}, ${negocio.ciudad}`;
+  const descripcion = `${venta.length} en venta y ${renta.length} en renta en ${c.nombre}, ${negocio.ciudad}. ${c.descripcion}`;
   return {
-    title: `Casas en venta y renta en ${c.nombre}, ${negocio.ciudad}`,
-    description: `${venta.length} en venta y ${renta.length} en renta en ${c.nombre}, ${negocio.ciudad}. ${c.descripcion}`,
+    title: titulo,
+    description: descripcion,
     alternates: { canonical: `/colonias/${c.slug}` },
+    openGraph: compartir(titulo, descripcion),
   };
 }
 

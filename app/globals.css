@@ -165,6 +165,19 @@ body {
 .pin-precio.activa {
   background: var(--color-bugambilia);
 }
+/* Varias propiedades que se enciman: al tocar, el mapa se acerca */
+.pin-precio.grupo {
+  background: var(--color-palo-oscuro);
+}
+.pin-precio.grupo::after {
+  border-top-color: var(--color-palo-oscuro);
+}
+.pin-precio.grupo.activa {
+  background: var(--color-bugambilia);
+}
+.pin-precio.grupo.activa::after {
+  border-top-color: var(--color-bugambilia);
+}
 .pin-precio.activa::after {
   border-top-color: var(--color-bugambilia);
 }

@@ -63,10 +63,25 @@ sistema de la serie por giro de negocio, después de
   promedio por m², mapa y propiedades, y un índice de colonias con mapa
   numerado. Son las páginas que mejor posicionan en Google ("casas en venta en
   Pitic").
+- **¿Cuánto vale tu casa?** En `/vender`, el dueño describe su casa en una
+  frase (colonia, metros, antigüedad, estado) y ve al momento un rango de
+  precio y cómo se calculó. El botón le escribe a la inmobiliaria por WhatsApp
+  con todos los datos: así llegan casas para vender. Cálculo en
+  `lib/valuacion.ts`, con un precio de referencia por m² en cada colonia.
+- **Agendar visita** desde la ficha: el visitante elige día y hora dentro del
+  horario de la oficina (hora de Hermosillo) y se abre WhatsApp con el mensaje
+  y el folio.
+- **Vista previa al compartir.** Cada propiedad, colonia y el inicio tienen su
+  propia imagen para WhatsApp y redes, con foto, precio y el plano del lote. Se
+  generan al construir el sitio (`opengraph-image.tsx`).
+- **Mapa sin precios encimados:** los que chocan se juntan en "4 casas" y al
+  tocarlo el mapa se acerca.
 - **SEO:** título y descripción por página, datos estructurados
   (`RealEstateAgent`, `BreadcrumbList`), `sitemap.xml` y `robots.txt`, imágenes optimizadas.
 - **Pensado para el celular:** menús nativos, botón de WhatsApp siempre a la
   mano, respeta "reducir movimiento".
+- **Revisado:** axe sin problemas de accesibilidad en todas las páginas;
+  Lighthouse en celular con 100 en accesibilidad y SEO. Página 404 propia.
 
 ## Próximos pasos
 
@@ -102,6 +117,9 @@ npm run lint
 | `components/MapaPropiedades.tsx`, `components/MapaColonias.tsx` | Los mapas |
 | `lib/guardadas.ts`, `components/Comparador.tsx` | Guardadas (en `localStorage`) y el comparador |
 | `app/colonias/` | Índice y páginas por colonia |
+| `lib/valuacion.ts`, `components/Valuador.tsx` | "¿Cuánto vale tu casa?" |
+| `components/AgendarVisita.tsx` | Elegir día y hora de visita |
+| `lib/og.tsx`, `app/**/opengraph-image.tsx` | Imágenes al compartir |
 | `docs/DISENO.md` | Colores, tipografía y reglas de diseño |
 
 Para adaptarlo a un cliente real se cambian `lib/negocio.ts`, el inventario y

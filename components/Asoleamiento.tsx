@@ -274,20 +274,20 @@ export function Asoleamiento({
           {ORDEN_LADOS.map((lado) => {
             const pegaAhora = leDaElSol(sol, lados[lado]);
             return (
-              <div key={lado} className="grid grid-cols-[auto_1fr] gap-x-3 border-t border-cantera py-3">
-                <span
-                  aria-hidden="true"
-                  className={`mt-1.5 size-2.5 rounded-full ${pegaAhora ? "bg-sol" : "bg-cantera"}`}
-                />
-                <div>
-                  <dt className={pegaAhora ? "font-semibold" : "font-medium"}>
+              <div key={lado} className="border-t border-cantera py-3">
+                <dt className={`flex items-center gap-3 ${pegaAhora ? "font-semibold" : "font-medium"}`}>
+                  <span
+                    aria-hidden="true"
+                    className={`size-2.5 shrink-0 rounded-full ${pegaAhora ? "bg-sol" : "bg-cantera"}`}
+                  />
+                  <span>
                     {NOMBRE_LADO[lado]}, al {puntoCardinal(lados[lado])}
                     {pegaAhora && <span className="sr-only"> (le da el sol a esta hora)</span>}
-                  </dt>
-                  <dd className="text-[15px] text-tinta-suave">
-                    {textoTramos(tramosDeSol(dia, lados[lado]))}
-                  </dd>
-                </div>
+                  </span>
+                </dt>
+                <dd className="pl-[1.375rem] text-[15px] text-tinta-suave">
+                  {textoTramos(tramosDeSol(dia, lados[lado]))}
+                </dd>
               </div>
             );
           })}

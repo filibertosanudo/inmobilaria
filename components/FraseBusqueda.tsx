@@ -3,45 +3,13 @@
 import { COLONIAS } from "@/lib/propiedades";
 import { TIPOS, TOPES, type Filtros } from "@/lib/busqueda";
 import { tope } from "@/lib/formato";
+import { Campo } from "@/components/Campo";
 
 /**
  * "Busco una casa en venta en Pitic, hasta $5 millones." Cada parte que se
  * puede cambiar es un menú nativo, así en el celular abre el selector del
  * sistema y con teclado se recorre con Tab.
  */
-
-type Opcion = { valor: string; texto: string };
-
-function Campo({
-  etiqueta,
-  valor,
-  opciones,
-  onChange,
-}: {
-  etiqueta: string;
-  valor: string;
-  opciones: Opcion[];
-  onChange: (v: string) => void;
-}) {
-  const visible = opciones.find((o) => o.valor === valor)?.texto ?? "";
-  return (
-    <span className="campo-frase">
-      <span className="medida" aria-hidden="true">
-        {visible}
-      </span>
-      <select aria-label={etiqueta} value={valor} onChange={(e) => onChange(e.target.value)}>
-        {opciones.map((o) => (
-          <option key={o.valor} value={o.valor}>
-            {o.texto}
-          </option>
-        ))}
-      </select>
-      <svg className="flecha" viewBox="0 0 10 10" aria-hidden="true">
-        <path d="M1 3 L5 7 L9 3" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
-    </span>
-  );
-}
 
 export function FraseBusqueda({
   filtros,

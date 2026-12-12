@@ -204,13 +204,18 @@ export default function Inicio() {
             publicamos con fotos profesionales y su plano. Cobramos comisión solo cuando se cierra la venta.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/vender"
+              className="inline-block rounded-full bg-tinta px-7 py-3.5 text-lg font-medium text-cal hover:bg-palo-oscuro"
+            >
+              Calcula cuánto vale tu casa
+            </Link>
             <a
               href={enlaceWhatsApp("Hola, quiero vender mi casa. ¿Me pueden ayudar?")}
-              className="inline-block rounded-full bg-bugambilia px-7 py-3.5 text-lg font-medium text-white hover:bg-bugambilia-oscura"
+              className="font-medium text-palo-oscuro underline-offset-4 hover:underline"
             >
-              Escríbenos por WhatsApp
+              o escríbenos por WhatsApp
             </a>
-            <span className="cifras text-tinta-suave">o llama al {negocio.telefono}</span>
           </div>
         </div>
       </section>

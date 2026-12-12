@@ -127,11 +127,12 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
       </div>
 
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
-        <p className="cifras text-tinta-suave" aria-live="polite">
+        {/* Es el título de la lista de resultados: las tarjetas llevan h3. */}
+        <h2 className="cifras font-normal text-tinta-suave" aria-live="polite">
           {resultados.length === 0
             ? "Ninguna propiedad cumple con todo eso."
             : `${contar(resultados.length, filtros.tipo)} en ${filtros.operacion}`}
-        </p>
+        </h2>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
           <fieldset className="flex items-center">
             <legend className="sr-only">Ver como</legend>

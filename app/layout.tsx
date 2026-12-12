@@ -3,7 +3,7 @@ import { Archivo } from "next/font/google";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Encabezado } from "@/components/Encabezado";
 import { PiePagina } from "@/components/PiePagina";
-import { negocio } from "@/lib/negocio";
+import { compartir, negocio } from "@/lib/negocio";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -19,11 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${negocio.nombre}`,
   },
   description: `Casas, departamentos y terrenos en venta y renta en ${negocio.ciudad}, ${negocio.estado}. Cada propiedad con su plano, sus medidas y hacia dónde mira la fachada.`,
-  openGraph: {
-    siteName: negocio.nombreLegal,
-    locale: "es_MX",
-    type: "website",
-  },
+  openGraph: compartir(),
 };
 
 export const viewport: Viewport = {

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AgendarVisita } from "@/components/AgendarVisita";
 import { Asoleamiento } from "@/components/Asoleamiento";
 import { BotonGuardar } from "@/components/BotonGuardar";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
 import { banos, medidas, precio, titulo } from "@/lib/formato";
-import { enlaceWhatsApp, negocio } from "@/lib/negocio";
+import { compartir, enlaceWhatsApp, negocio } from "@/lib/negocio";
 import { EXTRAS, PROPIEDADES, nombreColonia, propiedadPorSlug } from "@/lib/propiedades";
 
 export function generateStaticParams() {
@@ -19,11 +20,13 @@ export async function generateMetadata({ params }: PageProps<"/propiedades/[slug
   const p = propiedadPorSlug((await params).slug);
   if (!p) return {};
   const nombre = `${titulo(p)} en ${p.operacion}`;
+  const tituloCompartir = `${nombre}, ${precio(p.precio, p.operacion)}`;
+  const descripcion = `${nombre}, ${negocio.ciudad}. ${p.descripcion}`;
   return {
-    title: `${nombre}, ${precio(p.precio, p.operacion)}`,
-    description: `${nombre}, ${negocio.ciudad}. ${p.descripcion}`,
+    title: tituloCompartir,
+    description: descripcion,
     alternates: { canonical: `/propiedades/${p.slug}` },
-    openGraph: p.fotos[0] ? { images: [{ url: p.fotos[0] }] } : undefined,
+    openGraph: compartir(tituloCompartir, descripcion),
   };
 }
 
@@ -130,14 +133,17 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
               />
             </div>
           )}
-          <a
-            href={enlaceWhatsApp(mensaje)}
-            className="block rounded-full bg-bugambilia px-6 py-3.5 text-center text-lg font-medium text-white hover:bg-bugambilia-oscura"
-          >
-            Preguntar por WhatsApp
-          </a>
-          <p className="cifras mt-3 text-center text-[15px] text-tinta-suave">
-            o llama al {negocio.telefono} y menciona el folio {p.folio}
+          <AgendarVisita queVer={`${conArticulo} en ${nombreColonia(p.colonia)} (${p.folio})`} />
+          <p className="mt-5 text-center text-[15px] text-tinta-suave">
+            <a
+              href={enlaceWhatsApp(mensaje)}
+              className="font-medium text-tinta underline underline-offset-2 hover:text-palo-oscuro"
+            >
+              Preguntar por WhatsApp
+            </a>{" "}
+            <span className="cifras">
+              o llama al {negocio.telefono} y menciona el folio {p.folio}
+            </span>
           </p>
           <p className="mt-6 text-center text-[15px]">
             <Link
