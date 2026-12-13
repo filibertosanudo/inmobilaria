@@ -66,7 +66,9 @@ function Minimo({
               onChange={() => onChange(n)}
               name={etiqueta}
             />
-            <span className="block px-3 py-1.5 peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+            <span
+              className={`block px-3 py-1.5 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${valor === n ? "bg-tinta text-cal" : ""}`}
+            >
               {n === 0 ? "Todas" : `${n}+`}
             </span>
           </label>
@@ -118,7 +120,9 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
                 checked={filtros.extras.includes(e)}
                 onChange={() => alternarExtra(e)}
               />
-              <span className="block rounded-full border border-cantera px-3 py-1.5 peer-checked:border-palo-oscuro peer-checked:bg-palo-oscuro peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+              <span
+                className={`block rounded-full border px-3 py-1.5 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${filtros.extras.includes(e) ? "border-palo-oscuro bg-palo-oscuro text-cal" : "border-cantera"}`}
+              >
                 {EXTRAS[e]}
               </span>
             </label>
@@ -146,7 +150,9 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
                     checked={filtros.vista === v}
                     onChange={() => cambiar({ vista: v })}
                   />
-                  <span className="block px-4 py-1.5 peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+                  <span
+                    className={`block px-4 py-1.5 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${filtros.vista === v ? "bg-tinta text-cal" : ""}`}
+                  >
                     {v === "lista" ? "Lista" : "Mapa"}
                   </span>
                 </label>
@@ -172,7 +178,7 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
 
       {resultados.length > 0 && filtros.vista === "mapa" ? (
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="lg:sticky lg:top-6 lg:self-start">
+          <div className="lg:sticky lg:top-[calc(var(--encabezado,0px)+1.5rem)] lg:self-start lg:transition-[top] lg:duration-300 motion-reduce:transition-none">
             <MapaPropiedades propiedades={resultados} className="h-[65vh] lg:h-[calc(100vh-3rem)]" />
             <p className="mt-2 text-[14px] text-tinta-suave">
               Ubicaciones aproximadas; la dirección exacta se da al agendar la visita.

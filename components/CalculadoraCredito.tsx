@@ -70,7 +70,9 @@ export function CalculadoraCredito({ precio }: { precio: number }) {
                   checked={anios === p}
                   onChange={() => setAnios(p)}
                 />
-                <span className="cifras block px-4 py-2 peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+                <span
+                  className={`cifras block px-4 py-2 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${anios === p ? "bg-tinta text-cal" : ""}`}
+                >
                   {p} años
                 </span>
               </label>

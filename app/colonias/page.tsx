@@ -52,7 +52,7 @@ export default function Colonias() {
             </li>
           ))}
         </ul>
-        <div className="lg:sticky lg:top-6">
+        <div className="lg:sticky lg:top-[calc(var(--encabezado,0px)+1.5rem)] lg:transition-[top] lg:duration-300 motion-reduce:transition-none">
           <MapaColonias className="h-[360px] lg:h-[560px]" />
         </div>
       </div>

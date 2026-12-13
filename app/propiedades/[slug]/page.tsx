@@ -120,7 +120,7 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           )}
         </div>
 
-        <aside className="lg:sticky lg:top-8 lg:self-start">
+        <aside className="lg:sticky lg:top-[calc(var(--encabezado,0px)+2rem)] lg:self-start lg:transition-[top] lg:duration-300 motion-reduce:transition-none">
           {/* En casas el lote ya aparece en el asoleamiento; aquí, solo en terrenos. */}
           {p.frente && p.fondo && !conAsoleamiento && (
             <div className="mb-6 bg-cal-oscura p-6">

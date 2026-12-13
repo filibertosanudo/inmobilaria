@@ -45,8 +45,12 @@ function proximosDias(hoy: string): Dia[] {
   return dias;
 }
 
-const pastilla =
-  "block rounded-full border border-cantera text-center peer-checked:border-tinta peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro";
+// El color de la opción elegida sale del estado y no de :checked: Safari a veces
+// no repinta un estilo que depende de un input oculto hasta el siguiente cambio.
+const pastilla = (activa: boolean) =>
+  `block rounded-full border text-center peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${
+    activa ? "border-tinta bg-tinta text-cal" : "border-cantera"
+  }`;
 
 export function AgendarVisita({ queVer }: { queVer: string }) {
   // La fecha depende del día en que se abre la página, no de cuando se generó.
@@ -75,7 +79,7 @@ export function AgendarVisita({ queVer }: { queVer: string }) {
                 onChange={() => setDia(x.clave)}
                 aria-label={x.largo}
               />
-              <span className={`${pastilla} rounded-xl py-1.5`}>
+              <span className={`${pastilla(dia?.clave === x.clave)} rounded-xl py-1.5`}>
                 <span className="block text-[13px] leading-tight">{x.semana}</span>
                 <span className="cifras block text-lg leading-tight font-medium">{x.numero}</span>
               </span>
@@ -95,7 +99,7 @@ export function AgendarVisita({ queVer }: { queVer: string }) {
                 checked={horaValida === h}
                 onChange={() => setHora(h)}
               />
-              <span className={`${pastilla} cifras py-1.5`}>{h}</span>
+              <span className={`${pastilla(horaValida === h)} cifras py-1.5`}>{h}</span>
             </label>
           ))}
         </div>

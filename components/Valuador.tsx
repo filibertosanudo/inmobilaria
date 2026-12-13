@@ -37,7 +37,9 @@ function Interruptor({
         checked={activo}
         onChange={(e) => onChange(e.target.checked)}
       />
-      <span className="block rounded-full border border-cantera px-4 py-2 peer-checked:border-palo-oscuro peer-checked:bg-palo-oscuro peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+      <span
+        className={`block rounded-full border px-4 py-2 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${activo ? "border-palo-oscuro bg-palo-oscuro text-cal" : "border-cantera"}`}
+      >
         {etiqueta}
       </span>
     </label>

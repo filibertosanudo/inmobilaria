@@ -236,7 +236,9 @@ export function Asoleamiento({
                   checked={epoca === e.valor}
                   onChange={() => setEpoca(e.valor)}
                 />
-                <span className="block px-4 py-2 peer-checked:bg-tinta peer-checked:text-cal peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro">
+                <span
+                  className={`block px-4 py-2 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${epoca === e.valor ? "bg-tinta text-cal" : ""}`}
+                >
                   {e.etiqueta}
                 </span>
               </label>
