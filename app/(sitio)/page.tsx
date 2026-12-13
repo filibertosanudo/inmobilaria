@@ -57,7 +57,7 @@ export default function Inicio() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-6 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-14">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 pt-6 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-14">
         <div>
           <BusquedaInicio />
           <p className="mt-8 max-w-md text-tinta-suave">

@@ -173,7 +173,7 @@ export function Resumen() {
         />
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section aria-labelledby="hoy">
           <h2 id="hoy" className="text-xl font-semibold">
             Para hoy

@@ -53,7 +53,7 @@ function Minimo({
   onChange: (n: number) => void;
 }) {
   return (
-    <fieldset className="flex items-center gap-3">
+    <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <legend className="sr-only">{etiqueta}</legend>
       <span aria-hidden="true" className="text-tinta-suave">
         {etiqueta}
@@ -69,7 +69,7 @@ function Minimo({
               name={etiqueta}
             />
             <span
-              className={`block px-3 py-1.5 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${valor === n ? "bg-tinta text-cal" : ""}`}
+              className={`block px-2.5 py-1.5 min-[360px]:px-3 peer-focus-visible:outline-2 peer-focus-visible:outline-palo-oscuro ${valor === n ? "bg-tinta text-cal" : ""}`}
             >
               {n === 0 ? "Todas" : `${n}+`}
             </span>
