@@ -164,6 +164,8 @@ export type NuevoProspecto = {
   visita?: { dia: string; hora: string };
   /** Si pidió aviso de una búsqueda: su URL. */
   busqueda?: string;
+  /** Si pidió ver varias en una salida: cada casa con su hora. */
+  recorrido?: { propiedad: string; dia: string; hora: string }[];
 };
 
 /** Un prospecto nuevo, desde el sitio o desde el panel. Devuelve su id. */
@@ -181,7 +183,7 @@ export function registrarProspecto(n: NuevoProspecto): string {
       propiedad: n.propiedad,
       presupuesto: n.presupuesto,
       ...(n.busqueda && { busqueda: n.busqueda }),
-      etapa: n.visita ? "visita" : "nuevo",
+      etapa: n.visita || n.recorrido?.length ? "visita" : "nuevo",
       asesor,
       creado: hoy,
       seguimiento: hoy,
@@ -202,7 +204,21 @@ export function registrarProspecto(n: NuevoProspecto): string {
             propio: true,
           },
         ]
-      : d.visitas;
+      : n.recorrido?.length
+        ? [
+            ...d.visitas,
+            ...n.recorrido.map((r) => ({
+              id: nuevoId("v"),
+              prospecto: id,
+              propiedad: r.propiedad,
+              dia: r.dia,
+              hora: r.hora,
+              estado: "pendiente" as const,
+              asesor,
+              propio: true,
+            })),
+          ]
+        : d.visitas;
     return { ...d, prospectos: [prospecto, ...d.prospectos], visitas };
   });
   return id;

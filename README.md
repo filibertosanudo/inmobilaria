@@ -79,6 +79,14 @@ sistema de la serie por giro de negocio, después de
   en el navegador del visitante, sin cuenta. Desde Guardadas se eligen hasta 3
   para verlas lado a lado: precio por m², frente y fondo, sol en la fachada,
   extras y pago mensual estimado.
+- **Ver todas en una sola salida.** Con dos o más guardadas, se elige el día y
+  si es en la mañana o en la tarde, y el sitio arma el recorrido en el orden
+  que menos se maneja, con la hora de llegada a cada casa y los minutos de una
+  a otra. Llega al panel como un prospecto con todas sus visitas en la agenda.
+- **Lo que cuesta vivir aquí.** En cada ficha, lo que se paga al mes además de
+  la mensualidad o la renta: la luz promedio del año (sale del mismo cálculo
+  del recibo de julio), el agua, el gas, el predial, la cuota de la privada y
+  la alberca, con y sin crédito.
 - **Una página por colonia** con su descripción, rangos de precio, precio
   promedio por m², mapa y propiedades, y un índice de colonias con mapa
   numerado. Son las páginas que mejor posicionan en Google ("casas en venta en
@@ -129,6 +137,11 @@ cuentas por asesor.
 - **Propiedades:** estado (publicada, apartada, vendida, rentada, pausada) y
   precio editable. Lo que cambia aquí se ve en el sitio: aviso en la ficha y
   sello en la tarjeta.
+- **Quién busca algo así.** Cada propiedad publicada dice cuántos prospectos
+  abiertos buscan algo parecido: por la búsqueda que guardaron, por otra casa
+  que preguntaron o por su presupuesto. Al abrirla sale la lista con el
+  porqué de cada uno y el WhatsApp ya escrito con el enlace a la ficha; si la
+  propiedad bajó de precio, el mensaje lo dice.
 - **Avisos de búsqueda.** En el buscador, quien no encuentra lo que busca deja
   su WhatsApp y su búsqueda queda guardada. En el panel, su ficha dice qué
   propiedades la cumplen hoy y trae el mensaje listo para mandárselas.

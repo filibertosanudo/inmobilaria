@@ -6,6 +6,7 @@ import { Asoleamiento } from "@/components/Asoleamiento";
 import { BotonGuardar } from "@/components/BotonGuardar";
 import { Galeria } from "@/components/Galeria";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
+import { CostoMensual } from "@/components/CostoMensual";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
 import { AvisoFicha } from "@/components/SelloEstado";
@@ -220,6 +221,21 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           )}
         </div>
       </section>
+
+      {p.construccion && (
+        <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="vivir">
+          <h2 id="vivir" className="semiancho text-2xl font-semibold sm:text-3xl">
+            Lo que cuesta vivir aquí
+          </h2>
+          <p className="mt-3 max-w-2xl text-tinta-suave">
+            No solo {p.operacion === "venta" ? "la mensualidad" : "la renta"}: la luz de todo el año, el agua,
+            el gas{p.operacion === "venta" ? ", el predial" : ""} y lo que pide la casa.
+          </p>
+          <div className="mt-8">
+            <CostoMensual p={p} />
+          </div>
+        </section>
+      )}
       {parecidas.length > 0 && (
         <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="parecidas">
           <h2 id="parecidas" className="semiancho text-2xl font-semibold sm:text-3xl">

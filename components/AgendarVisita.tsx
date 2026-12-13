@@ -28,7 +28,7 @@ type Dia = { clave: string; semana: string; numero: string; largo: string; sabad
 const sinSuscripcion = () => () => {};
 
 /** Los siguientes días con visitas, empezando mañana y sin domingos. */
-function proximosDias(hoy: string): Dia[] {
+export function proximosDias(hoy: string): Dia[] {
   const [a, m, d] = hoy.split("-").map(Number);
   const formato = (opciones: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", ...opciones });

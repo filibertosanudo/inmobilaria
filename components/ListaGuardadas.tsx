@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { RecorridoGuardadas } from "@/components/RecorridoGuardadas";
 import { TarjetaPropiedad } from "@/components/TarjetaPropiedad";
 import { useGuardadas } from "@/lib/guardadas";
 import { PROPIEDADES } from "@/lib/propiedades";
@@ -72,6 +73,8 @@ export function ListaGuardadas() {
           );
         })}
       </ul>
+
+      {guardadas.length > 1 && <RecorridoGuardadas propiedades={guardadas} />}
 
       {guardadas.length > 1 && (
         <div className="sticky bottom-20 z-10 mt-10 flex justify-center sm:bottom-6">
