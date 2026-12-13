@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: negocio.urlSitio, changeFrequency: "daily", priority: 1 },
     { url: `${negocio.urlSitio}/propiedades`, changeFrequency: "daily", priority: 0.9 },
     { url: `${negocio.urlSitio}/vender`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${negocio.urlSitio}/credito`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${negocio.urlSitio}/colonias`, changeFrequency: "weekly", priority: 0.8 },
     ...COLONIAS.map((c) => ({
       url: `${negocio.urlSitio}/colonias/${c.slug}`,

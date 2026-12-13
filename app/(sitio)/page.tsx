@@ -131,6 +131,26 @@ export default function Inicio() {
         </ul>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 py-4 sm:px-8" aria-labelledby="alcanza">
+        <div className="flex flex-col gap-6 border-y border-cantera py-10 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl">
+            <h2 id="alcanza" className="semiancho text-2xl font-semibold sm:text-3xl">
+              ¿Hasta cuánto te alcanza?
+            </h2>
+            <p className="mt-3 text-lg leading-relaxed text-tinta-suave">
+              Dinos cuánto ganas y cuánto tienes ahorrado: te decimos el precio tope, la mensualidad y qué
+              casas ya entran. Con o sin Infonavit.
+            </p>
+          </div>
+          <Link
+            href="/credito"
+            className="self-start rounded-full bg-tinta px-7 py-3.5 text-lg font-medium text-cal hover:bg-palo-oscuro md:self-auto"
+          >
+            Calcular lo que me alcanza
+          </Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8" aria-labelledby="colonias">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="colonias" className="semiancho text-2xl font-semibold sm:text-3xl">

@@ -4,7 +4,7 @@ import { FotoCompartida } from "@/components/FotoCompartida";
 import { BotonGuardar } from "@/components/BotonGuardar";
 import { PlanoLote } from "@/components/PlanoLote";
 import { SelloTarjeta } from "@/components/SelloEstado";
-import { banos, precio, titulo } from "@/lib/formato";
+import { banos, medidas, precio, titulo } from "@/lib/formato";
 import type { Propiedad } from "@/lib/propiedades";
 
 /** Una propiedad en una lista: foto, precio y lo que se pregunta primero. */
@@ -56,6 +56,11 @@ export function TarjetaPropiedad({ p, sizes }: { p: Propiedad; sizes: string }) 
               <span>{p.construccion} m² construidos</span>
             )}
           </p>
+          {p.frente && p.fondo && (
+            <p className="cifras mt-0.5 text-[15px] text-tinta-suave">
+              Lote de {medidas(p)}, fachada al {p.orientacion}
+            </p>
+          )}
         </div>
         {p.frente && p.fondo && p.fotos[0] && (
           <PlanoLote

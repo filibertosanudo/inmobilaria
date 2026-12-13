@@ -19,6 +19,7 @@ import { NuevoProspecto } from "@/components/panel/NuevoProspecto";
 const ORIGEN_CORTO: Record<Prospecto["origen"], string> = {
   visita: "Sitio · visita",
   valuador: "Sitio · valuador",
+  credito: "Sitio · crédito",
   alerta: "Sitio · aviso",
   whatsapp: "WhatsApp",
   portal: "Portal",

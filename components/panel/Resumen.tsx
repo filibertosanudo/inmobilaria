@@ -126,7 +126,8 @@ export function Resumen() {
     .map((o) => ({ origen: o, n: ultimos30.filter((p) => p.origen === o).length }))
     .sort((a, b) => b.n - a.n);
   const delSitio = ultimos30.filter(
-    (p) => p.origen === "visita" || p.origen === "valuador" || p.origen === "alerta",
+    (p) =>
+      p.origen === "visita" || p.origen === "valuador" || p.origen === "credito" || p.origen === "alerta",
   ).length;
 
   const diferencia = nuevosSemana - nuevosAntes;
@@ -272,7 +273,7 @@ export function Resumen() {
             </h2>
             <p className="mt-1 text-[14px] text-tinta-suave">
               Últimos 30 días. El sitio trajo {delSitio} de {ultimos30.length}: los que agendaron visita,
-              usaron el valuador o pidieron aviso de una búsqueda.
+              usaron el valuador o la calculadora de crédito, o pidieron aviso de una búsqueda.
             </p>
             <ul className="mt-3">
               {porOrigen.map((o) => (

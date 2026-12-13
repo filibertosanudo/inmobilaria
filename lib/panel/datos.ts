@@ -23,10 +23,11 @@ export function nombreEtapa(e: Etapa): string {
   return ETAPAS.find((x) => x.valor === e)!.nombre;
 }
 
-export type Origen = "visita" | "valuador" | "alerta" | "whatsapp" | "portal" | "referido";
+export type Origen = "visita" | "valuador" | "credito" | "alerta" | "whatsapp" | "portal" | "referido";
 export const ORIGENES: Record<Origen, string> = {
   visita: "Agendó visita en el sitio",
   valuador: "Valuador del sitio",
+  credito: "Calculadora de crédito del sitio",
   alerta: "Aviso de búsqueda del sitio",
   whatsapp: "WhatsApp",
   portal: "Portal inmobiliario",

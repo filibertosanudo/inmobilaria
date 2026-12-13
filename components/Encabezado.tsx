@@ -19,6 +19,9 @@ export function Encabezado() {
         <Link href="/propiedades?op=renta" className="hover:underline underline-offset-4">
           Rentar
         </Link>
+        <Link href="/credito" className="hidden hover:underline underline-offset-4 md:inline">
+          Crédito
+        </Link>
         <Link href="/vender" className="hidden hover:underline underline-offset-4 md:inline">
           Vender
         </Link>

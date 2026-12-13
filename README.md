@@ -62,6 +62,15 @@ sistema de la serie por giro de negocio, después de
   plazo y tasa: pago mensual, gastos de escrituración, lo que se necesita para
   empezar y el ingreso que suelen pedir los bancos. En las rentas, lo que se
   paga al firmar.
+- **¿Hasta cuánto te alcanza?** En `/credito`, quien todavía no busca casa
+  escribe en una frase cuánto gana, cuánto tiene ahorrado, si tiene saldo en
+  el Infonavit y a cuántos años pagaría. Sale el precio tope, el crédito, la
+  mensualidad, el enganche y la escrituración; qué es lo que pone el tope (el
+  ingreso o el ahorro) y qué hacer para subirlo; y las casas en venta que ya le
+  alcanzan. Con su nombre y WhatsApp entra al panel como prospecto con su
+  presupuesto, para que un asesor le ayude a sacar el crédito.
+- **Cada tarjeta dice su lote:** medidas y hacia dónde mira la fachada, junto
+  al dibujo del plano.
 - **Mapa de propiedades.** En el buscador, cambia de lista a mapa: cada
   propiedad es un precio sobre el mapa y al tocarlo aparece su tarjeta. La
   ubicación es aproximada, como en cualquier portal. Leaflet con mapa base de
@@ -103,7 +112,8 @@ sin romper la de nadie y la reinicia con un botón. Con un cliente real, las
 mismas formas de datos (`lib/panel/datos.ts`) van a una base de datos con
 cuentas por asesor.
 
-- **El sitio da de alta a los prospectos.** Agendar visita y el valuador piden
+- **El sitio da de alta a los prospectos.** Agendar visita, el valuador y la
+  calculadora de lo que te alcanza piden
   nombre y WhatsApp: el prospecto entra al panel con la visita o la casa que
   quiere vender, se asigna al asesor con menos pendientes y se abre WhatsApp
   con el mensaje listo. En la demo, la confirmación trae el enlace para verse

@@ -205,7 +205,16 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
         </h2>
         <div className="mt-8">
           {p.operacion === "venta" ? (
-            <CalculadoraCredito precio={p.precio} />
+            <>
+              <CalculadoraCredito precio={p.precio} />
+              <p className="mt-6 text-tinta-suave">
+                ¿No sabes cuánto te presta el banco?{" "}
+                <Link href="/credito" className="text-tinta underline underline-offset-2">
+                  Calcula hasta cuánto te alcanza
+                </Link>{" "}
+                con lo que ganas y lo que tienes ahorrado.
+              </p>
+            </>
           ) : (
             <CostoDeEntrada renta={p.precio} />
           )}
