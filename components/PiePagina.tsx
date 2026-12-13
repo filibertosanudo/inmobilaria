@@ -46,6 +46,12 @@ export function PiePagina() {
             </a>
             .
           </p>
+          <p className="mt-3">
+            <Link href="/panel" className="font-medium text-palo-oscuro underline underline-offset-2">
+              Entrar al panel de asesores
+            </Link>
+            <span className="text-tinta-suave">: prospectos, agenda y propiedades, sin contraseña.</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -8,7 +8,9 @@ import { Galeria } from "@/components/Galeria";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
+import { AvisoFicha } from "@/components/SelloEstado";
 import { ReciboLuz } from "@/components/ReciboLuz";
+import { TarjetaPropiedad } from "@/components/TarjetaPropiedad";
 import { banos, medidas, precio, titulo } from "@/lib/formato";
 import { compartir, enlaceWhatsApp, negocio } from "@/lib/negocio";
 import { EXTRAS, PROPIEDADES, nombreColonia, propiedadPorSlug } from "@/lib/propiedades";
@@ -54,6 +56,15 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
       : []),
   ];
 
+  // Las más parecidas: misma operación y tipo, las de precio más cercano.
+  const parecidas = PROPIEDADES.filter((x) => x.slug !== p.slug && x.operacion === p.operacion)
+    .sort(
+      (a, b) =>
+        Number(b.tipo === p.tipo) - Number(a.tipo === p.tipo) ||
+        Math.abs(Math.log(a.precio / p.precio)) - Math.abs(Math.log(b.precio / p.precio)),
+    )
+    .slice(0, 3);
+
   const conArticulo = p.tipo === "casa" ? "la casa" : `el ${p.tipo}`;
   const mensaje = `Hola, me interesa ${conArticulo} en ${nombreColonia(p.colonia)} (${p.folio}). ¿Sigue disponible?`;
 
@@ -78,6 +89,7 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
             <p className="cifras text-2xl font-semibold text-bugambilia">{precio(p.precio, p.operacion)}</p>
             <BotonGuardar slug={p.slug} nombre={nombre} variante="boton" />
           </div>
+          <AvisoFicha p={p} />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">{p.descripcion}</p>
 
           <dl className="cifras mt-8 grid max-w-2xl grid-cols-2 gap-x-8 sm:grid-cols-3">
@@ -116,7 +128,11 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
               />
             </div>
           )}
-          <AgendarVisita queVer={`${conArticulo} en ${nombreColonia(p.colonia)} (${p.folio})`} />
+          <AgendarVisita
+            queVer={`${conArticulo} en ${nombreColonia(p.colonia)} (${p.folio})`}
+            slug={p.slug}
+            operacion={p.operacion}
+          />
           <p className="mt-5 text-center text-[15px] text-tinta-suave">
             <a
               href={enlaceWhatsApp(mensaje)}
@@ -195,6 +211,20 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           )}
         </div>
       </section>
+      {parecidas.length > 0 && (
+        <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="parecidas">
+          <h2 id="parecidas" className="semiancho text-2xl font-semibold sm:text-3xl">
+            Otras que te pueden interesar
+          </h2>
+          <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {parecidas.map((x) => (
+              <li key={x.slug}>
+                <TarjetaPropiedad p={x} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

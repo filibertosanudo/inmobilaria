@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FotoCompartida } from "@/components/FotoCompartida";
 import { BotonGuardar } from "@/components/BotonGuardar";
 import { PlanoLote } from "@/components/PlanoLote";
+import { SelloTarjeta } from "@/components/SelloEstado";
 import { banos, precio, titulo } from "@/lib/formato";
 import type { Propiedad } from "@/lib/propiedades";
 
@@ -28,6 +29,7 @@ export function TarjetaPropiedad({ p, sizes }: { p: Propiedad; sizes: string }) 
             />
           )
         )}
+        <SelloTarjeta p={p} />
         <BotonGuardar slug={p.slug} nombre={nombre} />
       </div>
       <div className="mt-3 flex items-start justify-between gap-4">

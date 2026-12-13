@@ -94,14 +94,53 @@ sistema de la serie por giro de negocio, después de
 - **Revisado:** axe sin problemas de accesibilidad en todas las páginas;
   Lighthouse en celular con 100 en accesibilidad y SEO. Página 404 propia.
 
+## Panel de asesores (fase 2)
+
+En `/panel`, lo que usa la inmobiliaria por dentro. En la demo no pide
+contraseña y los datos viven en el navegador de quien la prueba
+(`lib/panel/almacen.ts`): cada visitante tiene su propia copia, la puede mover
+sin romper la de nadie y la reinicia con un botón. Con un cliente real, las
+mismas formas de datos (`lib/panel/datos.ts`) van a una base de datos con
+cuentas por asesor.
+
+- **El sitio da de alta a los prospectos.** Agendar visita y el valuador piden
+  nombre y WhatsApp: el prospecto entra al panel con la visita o la casa que
+  quiere vender, se asigna al asesor con menos pendientes y se abre WhatsApp
+  con el mensaje listo. En la demo, la confirmación trae el enlace para verse
+  llegar al panel.
+- **Resumen del día:** prospectos nuevos de la semana, visitas próximas, los
+  seguimientos que tocan hoy o se vencieron y de dónde llegan los prospectos
+  (cuántos trajo el sitio).
+- **Prospectos por etapa:** nuevo, contactado, visita, oferta, cerrado y
+  perdido. Cada uno con su ficha: botón de WhatsApp y llamada, etapa, asesor,
+  próximo seguimiento, la propiedad que preguntó, sus visitas y sus notas.
+- **Agenda** de los próximos seis días hábiles: confirmar, marcar realizada,
+  cancelar y mandar el recordatorio por WhatsApp ya escrito.
+- **Propiedades:** estado (publicada, apartada, vendida, rentada, pausada) y
+  precio editable. Lo que cambia aquí se ve en el sitio: aviso en la ficha y
+  sello en la tarjeta.
+- **Otras que te pueden interesar** al final de cada ficha, para que quien
+  llega a una casa vendida no se vaya.
+
+<p>
+  <img src="docs/capturas/panel-resumen.jpg" alt="Resumen del día en el panel" width="70%">
+  <img src="docs/capturas/movil-panel.jpg" alt="El panel en el celular" width="24%">
+  <img src="docs/capturas/panel-prospectos.jpg" alt="Prospectos por etapa" width="70%">
+  <img src="docs/capturas/movil-visita-enviada.jpg" alt="Visita agendada desde la ficha" width="24%">
+  <img src="docs/capturas/panel-prospecto.jpg" alt="Ficha de un prospecto con notas y visitas" width="70%">
+  <img src="docs/capturas/panel-agenda.jpg" alt="Agenda de visitas" width="70%">
+  <img src="docs/capturas/panel-propiedades.jpg" alt="Estado y precio de cada propiedad" width="70%">
+</p>
+
 ## Próximos pasos
 
 - [x] Ficha completa: asoleamiento y calculadora de crédito.
 - [x] Mapa de propiedades con OpenStreetMap.
 - [x] Favoritos y comparador.
 - [x] Una página por colonia.
-- [ ] Fase 2: panel para los asesores (alta de propiedades, prospectos, agenda
-      de visitas) y modo demo, como en Marea y Voltio.
+- [x] Fase 2 en demo: panel para los asesores, con los prospectos del sitio.
+- [ ] Fase 2 con cliente real: base de datos, cuentas por asesor, alta de
+      propiedades con fotos y avisos por correo de cada prospecto nuevo.
 
 ## Desarrollo
 

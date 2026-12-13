@@ -4,7 +4,16 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { Campo } from "@/components/Campo";
 import { precio } from "@/lib/formato";
+import {
+  CamposContacto,
+  Enviado,
+  abrirWhatsApp,
+  contactoValido,
+  telefonoBonito,
+  type Contacto,
+} from "@/components/DatosContacto";
 import { enlaceWhatsApp } from "@/lib/negocio";
+import { registrarProspecto } from "@/lib/panel/almacen";
 import { COLONIAS, PROPIEDADES, coloniaPorSlug } from "@/lib/propiedades";
 import {
   ANTIGUEDADES,
@@ -48,7 +57,13 @@ function Interruptor({
 
 export function Valuador() {
   const [d, setD] = useState<DatosCasa>(DATOS_INICIALES);
-  const cambiar = (parcial: Partial<DatosCasa>) => setD((v) => ({ ...v, ...parcial }));
+  const cambiar = (parcial: Partial<DatosCasa>) => {
+    setD((v) => ({ ...v, ...parcial }));
+    setEnviado(null);
+  };
+  const [contacto, setContacto] = useState<Contacto>({ nombre: "", telefono: "" });
+  const [intentado, setIntentado] = useState(false);
+  const [enviado, setEnviado] = useState<{ id: string; url: string } | null>(null);
   const idResultado = useId();
 
   const colonia = coloniaPorSlug(d.colonia)!;
@@ -61,7 +76,7 @@ export function Valuador() {
 
   const extras = [d.alberca && "con alberca", d.paneles && "con paneles solares"].filter(Boolean);
   const mensaje =
-    `Hola, quiero vender mi casa en ${colonia.nombre}: ${d.metros} m² construidos, ` +
+    `Hola, soy ${contacto.nombre.trim() || "…"}. Quiero vender mi casa en ${colonia.nombre}: ${d.metros} m² construidos, ` +
     `${antiguedad.texto}, ${estado.texto}${extras.length ? `, ${extras.join(" y ")}` : ""}. ` +
     `Su calculadora me dio entre ${pesos(e.bajo)} y ${pesos(e.alto)}. ¿Pueden venir a verla?`;
 
@@ -133,17 +148,58 @@ export function Valuador() {
             Es una estimación con precios de la colonia, no un avalúo. Para darte un precio firme vamos a
             verla, sin costo, y la comparamos con lo que se ha vendido cerca.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href={enlaceWhatsApp(mensaje)}
-              className="inline-block rounded-full bg-bugambilia px-7 py-3.5 text-lg font-medium text-white hover:bg-bugambilia-oscura"
-            >
-              Que la vayan a ver
-            </a>
-            <span className="text-[15px] text-tinta-suave">
-              Te escribimos por WhatsApp con tus datos ya puestos.
-            </span>
-          </div>
+          <form
+            noValidate
+            className="mt-7 max-w-xl"
+            onSubmit={(ev) => {
+              ev.preventDefault();
+              setIntentado(true);
+              if (!contactoValido(contacto)) return;
+              const url = enlaceWhatsApp(mensaje);
+              const id = registrarProspecto({
+                nombre: contacto.nombre.trim(),
+                telefono: telefonoBonito(contacto.telefono.replace(/\D/g, "")),
+                interes: "vender",
+                origen: "valuador",
+                propiedad: null,
+                presupuesto: Math.round((e.bajo + e.alto) / 2),
+                mensaje:
+                  `Usó el valuador: casa en ${colonia.nombre}, ${d.metros} m², ${antiguedad.texto}, ` +
+                  `${estado.texto}${extras.length ? `, ${extras.join(" y ")}` : ""}. ` +
+                  `Estimado entre ${pesos(e.bajo)} y ${pesos(e.alto)}.`,
+              });
+              setEnviado({ id, url });
+              abrirWhatsApp(url);
+            }}
+          >
+            {enviado ? (
+              <Enviado
+                titulo={`Listo, ${contacto.nombre.trim().split(" ")[0]}`}
+                texto="Un asesor te escribe por WhatsApp para quedar el día de la visita. No cuesta."
+                whatsapp={enviado.url}
+                prospecto={enviado.id}
+                otraVez={() => setEnviado(null)}
+              />
+            ) : (
+              <>
+                <p className="font-semibold">¿Quieres un precio firme? Vamos a verla sin costo.</p>
+                <div className="mt-3">
+                  <CamposContacto valor={contacto} onChange={setContacto} intentado={intentado} ancho />
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <button
+                    type="submit"
+                    className="inline-block rounded-full bg-bugambilia px-7 py-3.5 text-lg font-medium text-white hover:bg-bugambilia-oscura"
+                  >
+                    Que la vayan a ver
+                  </button>
+                  <span className="text-[15px] text-tinta-suave">
+                    Se abre WhatsApp con los datos de tu casa ya puestos.
+                  </span>
+                </div>
+              </>
+            )}
+          </form>
         </div>
 
         <div>

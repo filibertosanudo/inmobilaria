@@ -1,24 +1,30 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import {
+  CamposContacto,
+  Enviado,
+  abrirWhatsApp,
+  contactoValido,
+  telefonoBonito,
+  type Contacto,
+} from "@/components/DatosContacto";
+import { hoyEnHermosillo } from "@/lib/fechas";
 import { enlaceWhatsApp } from "@/lib/negocio";
+import { registrarProspecto } from "@/lib/panel/almacen";
+import type { Operacion } from "@/lib/propiedades";
 
 /**
  * Elegir día y hora para ver la propiedad y mandarlo por WhatsApp con el
  * mensaje ya escrito. Sigue el horario de la oficina, en hora de Hermosillo.
  */
 
-const ZONA = "America/Hermosillo";
 const DIAS_A_MOSTRAR = 6;
 const HORAS_ENTRE_SEMANA = ["9:00", "10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00"];
 const HORAS_SABADO = ["9:00", "10:00", "11:00", "12:00", "13:00"];
 
 type Dia = { clave: string; semana: string; numero: string; largo: string; sabado: boolean };
 
-/** Hoy en Hermosillo, como AAAA-MM-DD. Solo existe en el navegador. */
-function hoyEnHermosillo() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date());
-}
 const sinSuscripcion = () => () => {};
 
 /** Los siguientes días con visitas, empezando mañana y sin domingos. */
@@ -52,11 +58,22 @@ const pastilla = (activa: boolean) =>
     activa ? "border-tinta bg-tinta text-cal" : "border-cantera"
   }`;
 
-export function AgendarVisita({ queVer }: { queVer: string }) {
+export function AgendarVisita({
+  queVer,
+  slug,
+  operacion,
+}: {
+  queVer: string;
+  slug: string;
+  operacion: Operacion;
+}) {
   // La fecha depende del día en que se abre la página, no de cuando se generó.
   const hoy = useSyncExternalStore(sinSuscripcion, hoyEnHermosillo, () => null);
   const [diaElegido, setDia] = useState<string | null>(null);
   const [hora, setHora] = useState<string | null>(null);
+  const [contacto, setContacto] = useState<Contacto>({ nombre: "", telefono: "" });
+  const [intentado, setIntentado] = useState(false);
+  const [enviado, setEnviado] = useState<{ id: string; url: string } | null>(null);
 
   const dias = hoy ? proximosDias(hoy) : [];
   const dia = dias.find((x) => x.clave === diaElegido) ?? dias[0];
@@ -76,7 +93,10 @@ export function AgendarVisita({ queVer }: { queVer: string }) {
                 name="dia-visita"
                 className="peer sr-only"
                 checked={dia?.clave === x.clave}
-                onChange={() => setDia(x.clave)}
+                onChange={() => {
+                  setDia(x.clave);
+                  setEnviado(null);
+                }}
                 aria-label={x.largo}
               />
               <span className={`${pastilla(dia?.clave === x.clave)} rounded-xl py-1.5`}>
@@ -97,29 +117,70 @@ export function AgendarVisita({ queVer }: { queVer: string }) {
                 name="hora-visita"
                 className="peer sr-only"
                 checked={horaValida === h}
-                onChange={() => setHora(h)}
+                onChange={() => {
+                  setHora(h);
+                  setEnviado(null);
+                }}
               />
               <span className={`${pastilla(horaValida === h)} cifras py-1.5`}>{h}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="mt-4" aria-live="polite">
-        {dia && horaValida ? (
-          <a
-            href={enlaceWhatsApp(
-              `Hola, quiero ver ${queVer} el ${dia.largo} a las ${horaValida}. ¿Se puede?`,
-            )}
-            className="block rounded-full bg-bugambilia px-6 py-3.5 text-center text-lg font-medium text-white hover:bg-bugambilia-oscura"
-          >
-            Agendar el {dia.semana} {dia.numero} a las {horaValida}
-          </a>
-        ) : (
-          <p className="rounded-full border border-cantera px-6 py-3.5 text-center text-lg text-tinta-suave">
-            Elige una hora
-          </p>
-        )}
-      </div>
+      {dia && horaValida ? (
+        <form
+          noValidate
+          className="mt-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setIntentado(true);
+            if (!contactoValido(contacto)) return;
+            const nombre = contacto.nombre.trim();
+            const url = enlaceWhatsApp(
+              `Hola, soy ${nombre}. Quiero ver ${queVer} el ${dia.largo} a las ${horaValida}. ¿Se puede?`,
+            );
+            const id = registrarProspecto({
+              nombre,
+              telefono: telefonoBonito(contacto.telefono.replace(/\D/g, "")),
+              interes: operacion === "venta" ? "comprar" : "rentar",
+              origen: "visita",
+              propiedad: slug,
+              presupuesto: null,
+              mensaje: `Pidió visita desde la ficha para el ${dia.largo} a las ${horaValida}.`,
+              visita: { dia: dia.clave, hora: horaValida },
+            });
+            setEnviado({ id, url });
+            abrirWhatsApp(url);
+          }}
+        >
+          {enviado ? (
+            <Enviado
+              titulo={`Listo, ${contacto.nombre.trim().split(" ")[0]}`}
+              texto={`Pediste ver la propiedad el ${dia.largo} a las ${horaValida}. Te confirmamos por WhatsApp.`}
+              whatsapp={enviado.url}
+              prospecto={enviado.id}
+              otraVez={() => setEnviado(null)}
+            />
+          ) : (
+            <>
+              <CamposContacto valor={contacto} onChange={setContacto} intentado={intentado} />
+              <button
+                type="submit"
+                className="mt-4 block w-full rounded-full bg-bugambilia px-6 py-3.5 text-center text-lg font-medium text-white hover:bg-bugambilia-oscura"
+              >
+                Agendar el {dia.semana} {dia.numero} a las {horaValida}
+              </button>
+              <p className="mt-2 text-center text-[13px] text-tinta-suave">
+                Se abre WhatsApp con tu mensaje listo.
+              </p>
+            </>
+          )}
+        </form>
+      ) : (
+        <p className="mt-4 rounded-full border border-cantera px-6 py-3.5 text-center text-lg text-tinta-suave">
+          Elige una hora
+        </p>
+      )}
     </div>
   );
 }
