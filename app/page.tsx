@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FotoCompartida } from "@/components/FotoCompartida";
 import Link from "next/link";
 import { BusquedaInicio } from "@/components/BusquedaInicio";
 import { PlanoLote } from "@/components/PlanoLote";
@@ -68,15 +69,17 @@ export default function Inicio() {
         <figure>
           <div className="relative">
             <div className="lindero-foto relative aspect-[4/3] overflow-hidden lg:aspect-[5/6]">
-              <Image
-                src={DESTACADA.fotos[0]}
-                alt={`${titulo(DESTACADA)} al atardecer, con alberca y arcos`}
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 600px, 100vw"
-                className="object-cover"
-              />
+              <FotoCompartida slug={DESTACADA.slug}>
+                <Image
+                  src={DESTACADA.fotos[0]}
+                  alt={`${titulo(DESTACADA)} al atardecer, con alberca y arcos`}
+                  fill
+                  preload
+                  fetchPriority="high"
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover"
+                />
+              </FotoCompartida>
             </div>
             {/* El lindero que se traza alrededor de la foto al cargar */}
             <svg

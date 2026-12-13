@@ -225,3 +225,27 @@ body {
   box-shadow: none;
   padding: 0.25rem 0.5rem;
 }
+
+/* Transición entre páginas: la foto de la tarjeta crece hasta la de la ficha */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+/* Las fotos tienen proporciones distintas en cada página: se recortan, no se deforman. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FotoCompartida } from "@/components/FotoCompartida";
 import { BotonGuardar } from "@/components/BotonGuardar";
 import { PlanoLote } from "@/components/PlanoLote";
 import { banos, precio, titulo } from "@/lib/formato";
@@ -12,7 +13,9 @@ export function TarjetaPropiedad({ p, sizes }: { p: Propiedad; sizes: string }) 
     <article className="group relative">
       <div className="relative aspect-[4/3] overflow-hidden bg-cal-oscura">
         {p.fotos[0] ? (
-          <Image src={p.fotos[0]} alt={nombre} fill sizes={sizes} className="object-cover" />
+          <FotoCompartida slug={p.slug}>
+            <Image src={p.fotos[0]} alt={nombre} fill sizes={sizes} className="object-cover" />
+          </FotoCompartida>
         ) : (
           p.frente &&
           p.fondo && (

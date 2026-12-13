@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AgendarVisita } from "@/components/AgendarVisita";
 import { Asoleamiento } from "@/components/Asoleamiento";
 import { BotonGuardar } from "@/components/BotonGuardar";
+import { Galeria } from "@/components/Galeria";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
@@ -65,25 +65,7 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
         Volver a la búsqueda
       </Link>
 
-      {p.fotos.length > 0 && (
-        <div className="mt-5 grid gap-2 sm:grid-cols-[2fr_1fr]">
-          <div className="relative aspect-[4/3] bg-cal-oscura sm:row-span-2">
-            <Image
-              src={p.fotos[0]}
-              alt={nombre}
-              fill
-              preload
-              sizes="(min-width: 640px) 66vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          {p.fotos.slice(1, 3).map((f, i) => (
-            <div key={f} className="relative hidden aspect-[4/3] bg-cal-oscura sm:block">
-              <Image src={f} alt={`${nombre}, foto ${i + 2}`} fill sizes="33vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-      )}
+      {p.fotos.length > 0 && <Galeria fotos={p.fotos} nombre={nombre} slug={p.slug} />}
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_360px]">
         <div>
