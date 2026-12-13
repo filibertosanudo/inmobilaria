@@ -8,6 +8,7 @@ import { Galeria } from "@/components/Galeria";
 import { CalculadoraCredito, CostoDeEntrada } from "@/components/CalculadoraCredito";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { PlanoLote } from "@/components/PlanoLote";
+import { ReciboLuz } from "@/components/ReciboLuz";
 import { banos, medidas, precio, titulo } from "@/lib/formato";
 import { compartir, enlaceWhatsApp, negocio } from "@/lib/negocio";
 import { EXTRAS, PROPIEDADES, nombreColonia, propiedadPorSlug } from "@/lib/propiedades";
@@ -149,6 +150,21 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
           </p>
           <div className="mt-8">
             <Asoleamiento frente={p.frente!} fondo={p.fondo!} orientacion={p.orientacion} />
+          </div>
+        </section>
+      )}
+
+      {p.tipo === "casa" && p.construccion && (
+        <section className="mt-20 border-t border-cantera pt-10" aria-labelledby="luz">
+          <h2 id="luz" className="semiancho text-2xl font-semibold sm:text-3xl">
+            Cuánto pagarías de luz en verano
+          </h2>
+          <p className="mt-3 max-w-2xl text-tinta-suave">
+            En Hermosillo el recibo de julio es el que importa. Lo estimamos con el tamaño de la casa, cómo le
+            pega el sol y lo que tiene.
+          </p>
+          <div className="mt-8">
+            <ReciboLuz construccion={p.construccion} orientacion={p.orientacion} extras={p.extras} />
           </div>
         </section>
       )}

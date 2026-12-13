@@ -25,6 +25,7 @@ sistema de la serie por giro de negocio, después de
   <img src="docs/capturas/asoleamiento.jpg" alt="Cómo le pega el sol a la casa a cada hora" width="70%">
   <img src="docs/capturas/movil-asoleamiento.jpg" alt="El asoleamiento en el celular" width="24%">
   <img src="docs/capturas/credito.jpg" alt="La calculadora de crédito" width="70%">
+  <img src="docs/capturas/luz.jpg" alt="Cuánto pagarías de luz en julio" width="70%">
 </p>
 </details>
 
@@ -41,12 +42,22 @@ sistema de la serie por giro de negocio, después de
   fachada, dibujado a escala. Los terrenos, que no tienen fotos, se muestran
   con su plano.
 - **Ficha de cada propiedad** con galería, datos y un botón de WhatsApp con el
-  mensaje ya escrito y el folio.
+  mensaje ya escrito y el folio. En el celular las fotos se deslizan con el
+  dedo y llevan contador; al tocarlas se abren a pantalla completa, con
+  flechas y teclado en la computadora.
+- **La foto viaja de la tarjeta a la ficha.** Al abrir una propiedad, su foto
+  crece hasta su lugar en la ficha (View Transitions de React 19). Se apaga
+  con "reducir movimiento".
 - **Cómo le pega el sol.** La casa vista desde arriba, con la trayectoria real
   del sol en Hermosillo. Se mueve la hora y la época del año (junio, marzo y
   septiembre, diciembre) y se ve qué lados reciben sol; además dice a qué horas
   le pega a cada lado. En una ciudad de 45 °C es lo que más pregunta quien
   compra. Cálculo en `lib/sol.ts`.
+- **Cuánto pagarías de luz en verano.** El recibo de julio estimado con la
+  tarifa 1F de CFE, según los m² construidos, el sol que reciben el frente y el
+  fondo (del mismo cálculo del asoleamiento), el termostato, las personas, la
+  alberca y los paneles solares. Lo compara con la misma casa en otra
+  orientación y, si tiene paneles, sin ellos. Modelo en `lib/luz.ts`.
 - **Cuánto pagarías al mes.** Calculadora de crédito bancario con enganche,
   plazo y tasa: pago mensual, gastos de escrituración, lo que se necesita para
   empezar y el ingreso que suelen pedir los bancos. En las rentas, lo que se
