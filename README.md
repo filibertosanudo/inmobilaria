@@ -119,6 +119,9 @@ cuentas por asesor.
 - **Propiedades:** estado (publicada, apartada, vendida, rentada, pausada) y
   precio editable. Lo que cambia aquí se ve en el sitio: aviso en la ficha y
   sello en la tarjeta.
+- **Avisos de búsqueda.** En el buscador, quien no encuentra lo que busca deja
+  su WhatsApp y su búsqueda queda guardada. En el panel, su ficha dice qué
+  propiedades la cumplen hoy y trae el mensaje listo para mandárselas.
 - **Otras que te pueden interesar** al final de cada ficha, para que quien
   llega a una casa vendida no se vaya.
 

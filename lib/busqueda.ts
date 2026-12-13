@@ -143,3 +143,28 @@ export function contar(n: number, tipo: Tipo): string {
   const t = TIPOS.find((x) => x.valor === tipo)!;
   return `${n} ${n === 1 ? t.singular : t.plural}`;
 }
+
+const LISTA = new Intl.ListFormat("es", { type: "conjunction" });
+
+/**
+ * La búsqueda en palabras, para el aviso y para el asesor: "una casa en venta
+ * en Pitic, hasta $5 millones, con 3 recámaras o más y alberca".
+ */
+export function describir(f: Filtros): string {
+  const tipo = TIPOS.find((t) => t.valor === f.tipo)!.conArticulo;
+  const colonia = COLONIAS.find((c) => c.slug === f.colonia);
+  const partes = [`${tipo} en ${f.operacion}${colonia ? ` en ${colonia.nombre}` : ""}`];
+  if (f.max) {
+    const tope =
+      f.operacion === "renta"
+        ? `$${f.max.toLocaleString("es-MX")} al mes`
+        : `$${(f.max / 1_000_000).toLocaleString("es-MX", { maximumFractionDigits: 1 })} millones`;
+    partes.push(`hasta ${tope}`);
+  }
+  const con: string[] = [];
+  if (f.tipo !== "terreno" && f.recamaras) con.push(`${f.recamaras} recámaras o más`);
+  if (f.tipo !== "terreno" && f.banos) con.push(`${f.banos} baños o más`);
+  con.push(...f.extras.map((e) => EXTRAS[e].toLowerCase()));
+  if (con.length) partes.push(`con ${LISTA.format(con)}`);
+  return partes.join(", ");
+}

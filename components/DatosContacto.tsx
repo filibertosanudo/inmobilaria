@@ -108,7 +108,7 @@ export function Enviado({
   otraVez: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-palo-oscuro p-5" role="status">
+    <div className="rounded-2xl border border-palo-oscuro bg-cal p-5" role="status">
       <p className="text-lg font-semibold">{titulo}</p>
       <p className="mt-1 text-tinta-suave">{texto}</p>
       <p className="mt-3 text-[15px]">

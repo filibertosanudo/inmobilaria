@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AvisoBusqueda } from "@/components/AvisoBusqueda";
 import { FraseBusqueda } from "@/components/FraseBusqueda";
 import { MapaPropiedades } from "@/components/MapaPropiedades";
 import { TarjetaPropiedad } from "@/components/TarjetaPropiedad";
@@ -8,6 +9,7 @@ import {
   FILTROS_INICIALES,
   ORDENES,
   contar,
+  describir,
   filtrar,
   leerFiltros,
   urlBusqueda,
@@ -205,8 +207,7 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
         <div className="mt-10 max-w-xl">
           <p>
             Prueba quitando{" "}
-            {hayFiltrosExtra ? "algunos de los filtros de arriba" : "la colonia o el precio de la frase"}, o
-            escríbenos qué buscas y te avisamos cuando entre algo así.
+            {hayFiltrosExtra ? "algunos de los filtros de arriba" : "la colonia o el precio de la frase"}.
           </p>
           <button
             type="button"
@@ -224,6 +225,9 @@ export function Buscador({ filtros, onChange }: { filtros: Filtros; onChange: (f
           </button>
         </div>
       )}
+
+      {/* La clave fuerza un aviso nuevo cuando cambia la búsqueda. */}
+      <AvisoBusqueda key={describir(filtros)} filtros={filtros} sinResultados={resultados.length === 0} />
     </div>
   );
 }

@@ -23,10 +23,11 @@ export function nombreEtapa(e: Etapa): string {
   return ETAPAS.find((x) => x.valor === e)!.nombre;
 }
 
-export type Origen = "visita" | "valuador" | "whatsapp" | "portal" | "referido";
+export type Origen = "visita" | "valuador" | "alerta" | "whatsapp" | "portal" | "referido";
 export const ORIGENES: Record<Origen, string> = {
   visita: "Agendó visita en el sitio",
   valuador: "Valuador del sitio",
+  alerta: "Aviso de búsqueda del sitio",
   whatsapp: "WhatsApp",
   portal: "Portal inmobiliario",
   referido: "Recomendación",
@@ -73,6 +74,8 @@ export type Prospecto = {
   /** Cuándo toca volver a escribirle, AAAA-MM-DD. */
   seguimiento: string | null;
   notas: Nota[];
+  /** Si pidió aviso: la búsqueda que guardó, como URL del buscador. */
+  busqueda?: string;
   /** Lo dio de alta quien prueba la demo, desde el sitio o el panel. */
   propio?: boolean;
 };
@@ -329,6 +332,27 @@ const SEMILLAS: Semilla[] = [
     creado: -2,
     seguimiento: 1,
     notas: [[-2, "18:35", "Le mandé fotos extra de la cocina. Pregunta si el jardín tiene riego."]],
+  },
+  {
+    id: "p14",
+    nombre: "Rubén Corral",
+    telefono: "662 000 0262",
+    interes: "comprar",
+    origen: "alerta",
+    propiedad: null,
+    presupuesto: 4_000_000,
+    busqueda: "/propiedades?colonia=la-encantada&max=4000000&rec=3",
+    etapa: "nuevo",
+    asesor: "mariana",
+    creado: -1,
+    seguimiento: 0,
+    notas: [
+      [
+        -1,
+        "20:31",
+        "Pidió aviso: una casa en venta en La Encantada, hasta $4 millones, con 3 recámaras o más.",
+      ],
+    ],
   },
 ];
 

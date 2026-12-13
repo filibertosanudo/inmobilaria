@@ -162,6 +162,8 @@ export type NuevoProspecto = {
   mensaje: string;
   /** Si pidió visita desde el sitio. */
   visita?: { dia: string; hora: string };
+  /** Si pidió aviso de una búsqueda: su URL. */
+  busqueda?: string;
 };
 
 /** Un prospecto nuevo, desde el sitio o desde el panel. Devuelve su id. */
@@ -178,6 +180,7 @@ export function registrarProspecto(n: NuevoProspecto): string {
       origen: n.origen,
       propiedad: n.propiedad,
       presupuesto: n.presupuesto,
+      ...(n.busqueda && { busqueda: n.busqueda }),
       etapa: n.visita ? "visita" : "nuevo",
       asesor,
       creado: hoy,

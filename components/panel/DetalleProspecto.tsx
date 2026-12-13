@@ -13,7 +13,16 @@ import {
   moverEtapa,
   programarSeguimiento,
 } from "@/lib/panel/almacen";
-import { ASESORES, ETAPAS, INTERESES, ORIGENES, type DatosPanel, type Prospecto } from "@/lib/panel/datos";
+import { describir, filtrar, leerFiltros } from "@/lib/busqueda";
+import {
+  ASESORES,
+  ETAPAS,
+  INTERESES,
+  ORIGENES,
+  estadoDe,
+  type DatosPanel,
+  type Prospecto,
+} from "@/lib/panel/datos";
 import { PROPIEDADES, propiedadPorSlug } from "@/lib/propiedades";
 import { EtiquetaEtapa, EtiquetaVisita, dineroCorto, telefonoDe, whatsappDe } from "@/components/panel/comun";
 
@@ -128,6 +137,56 @@ function AgendarDesdePanel({ p, hoy }: { p: Prospecto; hoy: string }) {
         </button>
       </div>
     </form>
+  );
+}
+
+/**
+ * La búsqueda que dejó guardada quien pidió aviso, y lo que hoy la cumple,
+ * con un mensaje listo para mandárselo.
+ */
+function BusquedaGuardada({ url, p, datos }: { url: string; p: Prospecto; datos: DatosPanel }) {
+  const filtros = leerFiltros(new URLSearchParams(url.split("?")[1] ?? ""));
+  const cumplen = filtrar(filtros).filter((x) => estadoDe(datos, x.slug) === "activa");
+  const enlaces = cumplen
+    .slice(0, 3)
+    .map((x) => `${titulo(x)}, ${precio(x.precio, x.operacion)}: ${location.origin}/propiedades/${x.slug}`)
+    .join("\n");
+  const mensaje = `Hola ${p.nombre.split(" ")[0]}, te escribe Mariana de Lindero. Por lo que buscas, te comparto ${
+    cumplen.length === 1 ? "esta opción" : "estas opciones"
+  }:\n${enlaces}\n¿Te gustaría ir a ver alguna?`;
+  return (
+    <div className="mt-4 rounded-xl border border-cantera p-4">
+      <p className="text-[14px] text-tinta-suave">Pidió aviso de esta búsqueda</p>
+      <p className="mt-1 font-medium first-letter:uppercase">{describir(filtros)}</p>
+      <p className="mt-2 text-[15px]">
+        {cumplen.length === 0
+          ? "Hoy no hay ninguna publicada que la cumpla. En cuanto entre una, avísale."
+          : `Hoy ${cumplen.length === 1 ? "la cumple 1 publicada" : `la cumplen ${cumplen.length} publicadas`}:`}
+      </p>
+      {cumplen.length > 0 && (
+        <>
+          <ul className="mt-2 space-y-1 text-[15px]">
+            {cumplen.slice(0, 3).map((x) => (
+              <li key={x.slug}>
+                <Link href={`/propiedades/${x.slug}`} className="underline underline-offset-4">
+                  {titulo(x)}
+                </Link>{" "}
+                <span className="cifras text-tinta-suave">{precio(x.precio, x.operacion)}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={whatsappDe(p, mensaje)}
+            className="mt-3 inline-block rounded-full border border-cantera px-4 py-2 text-[14px] font-medium hover:border-tinta"
+          >
+            Mandárselas por WhatsApp
+          </a>
+        </>
+      )}
+      <Link href={url} className="mt-3 block text-[14px] text-palo-oscuro underline-offset-4 hover:underline">
+        Abrir su búsqueda en el sitio
+      </Link>
+    </div>
   );
 }
 
@@ -281,6 +340,7 @@ export function DetalleProspecto({ p, datos, hoy }: { p: Prospecto; datos: Datos
             </span>
           </Link>
         )}
+        {p.busqueda && <BusquedaGuardada url={p.busqueda} p={p} datos={datos} />}
       </Seccion>
 
       <Seccion titulo="Visitas">
